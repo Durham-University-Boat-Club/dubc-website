@@ -5,13 +5,12 @@ import { u, fmtDate } from '../../components/lib';
 const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
 ---
 <Base title="News">
-  <h1>News</h1>
-  <p class="prose">Race reports, club news and our monthly newsletter. Want it in your inbox? <a href={u('/alumni#newsletter')}>Sign up to the newsletter</a>.</p>
-  <div class="grid">
+  <div class="center"><h1>News</h1><p class="lead">Race reports, club news and our monthly newsletter.</p></div>
+  <div class="grid" style="margin-top:48px">
     {news.map((n) => (
-      <a class="card" href={u(`/news/${n.id}`)} style="text-decoration:none;color:inherit">
+      <a class="card" href={u(`/news/${n.id}`)} >
         {n.data.image && <img src={u(n.data.image)} alt="" loading="lazy" />}
-        <div class="body"><h3>{n.data.title}</h3><div class="meta">{fmtDate(n.data.date)}{n.data.newsletter && ' · Newsletter'}</div></div>
+        <p class="meta" style="margin:0 0 4px">{fmtDate(n.data.date)}{n.data.newsletter && ' · Newsletter'}</p><h3>{n.data.title}</h3>
       </a>
     ))}
   </div>

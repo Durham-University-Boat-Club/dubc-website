@@ -1,19 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
 import { u } from '../components/lib';
+const facts = [['1877', 'Founded'], ['1978', 'First Henley win'], ['Olympians', 'Since 1952']];
+const events = [
+  ['NEIRC', 'November', 'Indoor rowing championships we host at the Graham Sports Centre.'],
+  ["Tyne New Year's Head", 'January', 'The first race of the year, run with Tyne United RC.'],
+  ['Boat Race of the North', 'Spring', 'Durham against Newcastle on the Tyne, since 1997.'],
+  ['Sculling camps', 'Summer', 'Learn to Row and junior camps, run by our coaches.'],
+];
 ---
 <Base title="About">
-  <h1>About DUBC</h1>
-  <p class="prose">Founded in 1877, Durham University Boat Club is one of the UK's leading university rowing clubs and a British Rowing High Performance Programme. Our athletes race at BUCS, Henley Royal Regatta and the major head races, and many go on to represent Great Britain.</p>
-  <img src={u('/images/site/tyne.jpg')} alt="DUBC crews on the River Tyne" style="border-radius:var(--radius);margin:16px 0" />
-  <h2>Facilities</h2>
-  <ul class="prose">
-    <li><strong>Tyne Boathouse</strong> for longer water sessions on the River Tyne.</li>
-    <li><strong>Robert Gillespie Boathouse</strong> on the River Wear in Durham.</li>
-    <li><strong>The Ergo Gallery</strong> with 25 Concept2 Model E ergs and 8 RP3s.</li>
-    <li><strong>Performance Hub</strong> and strength and conditioning gym at Maiden Castle.</li>
-    <li><strong>Sophie Hosking Rowing Tank</strong> for technique work.</li>
-  </ul>
-  <h2>History</h2>
-  <p class="prose">From the first Durham regatta in 1834 and the club's founding in 1877, through our first Henley Royal Regatta win in 1978, to Olympians and world champions today. <a href={u('/about/history')}>Read the club history</a>.</p>
+  <div class="center">
+    <h1>About DUBC</h1>
+    <p class="lead">A British Rowing High Performance Programme, training on the Wear and the Tyne, and one of the UK's top student rowing clubs.</p>
+  </div>
+  <div class="tiles" style="margin:48px 0">
+    {facts.map(([a, b]) => <div class="tile center" style="background:var(--bg-alt)"><h2 style="margin:0;color:var(--palatinate-ink)">{a}</h2><p style="margin:0">{b}</p></div>)}
+  </div>
+  <img src={u('/images/site/tyne.jpg')} alt="DUBC crews on the River Tyne" style="border-radius:var(--radius);width:100%;aspect-ratio:16/8;object-fit:cover" />
+  <div class="prose" style="margin-top:64px">
+    <h2>Facilities</h2>
+    <p class="muted">Boathouses on the River Wear and the River Tyne, an ergo gallery with 25 Concept2 and 8 RP3 machines, a performance gym at Maiden Castle and the Sophie Hosking Rowing Tank.</p>
+    <h2 id="events" style="margin-top:48px">Events</h2>
+    <div class="faq">{events.map(([n, w, t]) => <details><summary>{n} <span class="muted" style="font-weight:400">· {w}</span></summary><p>{t}</p></details>)}</div>
+    <p style="margin-top:48px"><a class="textlink" href={u('/about/history')}>Read the club history</a></p>
+  </div>
 </Base>

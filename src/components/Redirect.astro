@@ -1,0 +1,6 @@
+---
+import { u } from './lib';
+interface Props { to: string; }
+const to = u(Astro.props.to);
+---
+<!doctype html><html><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0; url=${to}`} /><link rel="canonical" href={to} /></head><body><a href={to}>Continue</a></body></html>

@@ -6,11 +6,10 @@ const results = (await getCollection('results')).sort((a, b) => +b.data.date - +
 const seasons = [...new Set(results.map((r) => r.data.season))];
 ---
 <Base title="Race Results" description="Durham University Boat Club race results by season.">
-  <h1>Race results</h1>
-  <p class="prose">How DUBC crews have finished at major events, newest first.</p>
+  <div class="center"><h1>Results</h1><p class="lead">How our crews have finished, newest first.</p></div>
   {seasons.map((s) => (
     <section>
-      <h2>{seasonLabel(s)} season</h2>
+      <h2 style="margin-top:48px;font-size:1.8rem">{seasonLabel(s)}</h2>
       {results.filter((r) => r.data.season === s).map((r) => (
         <article style="margin-bottom:32px">
           <h3>{r.data.event}</h3>

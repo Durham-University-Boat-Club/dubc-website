@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { u } from '../components/lib';
+---
+<Base title="Support DUBC" description="How to donate to Durham University Boat Club, and stay in touch as an alumnus.">
+  <div class="center">
+    <h1>Support DUBC</h1>
+    <p class="lead">Donations from alumni, parents and friends pay for the boats and training that let our athletes race with the best in the country.</p>
+    <div class="actions" style="justify-content:center"><a class="pill" href={site.donateUrl}>Donate</a></div>
+  </div>
+
+  <ol class="steps">
+    <li><strong>Choose an amount</strong><br /><span class="muted">Give once, or monthly. Regular gifts help us plan new equipment.</span></li>
+    <li><strong>Give through the University</strong><br /><span class="muted">Donate securely on Durham University's giving page. UK taxpayers can add Gift Aid.</span></li>
+    <li><strong>Tell us what it's for</strong><br /><span class="muted">Optional. <a href={`mailto:${site.fundraisingContact}?subject=My%20donation%20to%20DUBC`}>Email us</a> if your gift is for a particular boat, crew or camp.</span></li>
+  </ol>
+
+  <div class="tiles" style="margin:48px 0">
+    <div class="tile" style="background:var(--bg-alt)"><h3>Any amount</h3><p>Goes towards new equipment and subsidised training.</p></div>
+    <div class="tile" style="background:var(--bg-alt)"><h3>£8,000</h3><p>Buys a new single scull, which you can name.</p></div>
+    <div class="tile" style="background:var(--bg-alt)"><h3>£40,000</h3><p>Buys a new racing eight, which you can name.</p></div>
+  </div>
+  <p class="center muted">DUBC turns 150 in 2027. <a href={u('/files/fundraising-roadmap.pdf')}>Read our fundraising plan</a>.</p>
+
+  <div id="alumni" class="prose center" style="margin-top:96px">
+    <h2>Alumni</h2>
+    <p class="lead">Once DUBC, always DUBC. Get our monthly newsletter with results, news and events.</p>
+    <a class="pill outline" href={site.newsletterSignupUrl || `mailto:${site.contactEmail}?subject=Add%20me%20to%20the%20DUBC%20newsletter`}>Get the newsletter</a>
+    <p style="margin-top:32px" class="muted">The <a href="http://www.1877.co.uk/">1877 Club</a> is our official alumni club. We also remember <a href={u('/alumni/finn-abberton')}>Finn Abberton</a>.</p>
+  </div>
+</Base>

@@ -1,48 +1,44 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { u, fmtDate, medalClass } from '../components/lib';
+import { u, fmtDate } from '../components/lib';
 const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
-const latest = (await getCollection('results')).sort((a, b) => +b.data.date - +a.data.date)[0];
 ---
-<Base>
-  <section slot="hero" class="hero" style={`--hero:url(${u('/images/site/hero.jpg')})`}>
+<Base bare>
+  <section class="hero">
     <div class="wrap">
-      <h1>Durham University Boat Club</h1>
-      <p>One of the UK's leading university rowing clubs, and a British Rowing High Performance Programme. Whether you've rowed for years or never sat in a boat, there's a place for you here.</p>
+      <p class="muted" style="font-weight:600;letter-spacing:.02em">EST. 1877</p>
+      <h1>Durham University<br />Boat Club</h1>
+      <p class="lead">One of the UK's leading university rowing clubs. Whether you've rowed for years or never sat in a boat, there's a place for you here.</p>
       <div class="actions">
-        <a class="btn light" href={u('/join')}>Join DUBC</a>
-        <a class="btn ghost" href={u('/donate')}>Support the club</a>
+        <a class="pill" href={u('/join')}>Join DUBC</a>
+        <a class="textlink" href={u('/support')}>Support the club</a>
       </div>
     </div>
   </section>
+  <div class="hero-img"><img src={u('/images/site/hero.jpg')} alt="DUBC athletes at BUCS Regatta 2026" /></div>
 
-  <h2>Latest news</h2>
-  <div class="grid">
-    {news.map((n) => (
-      <a class="card" href={u(`/news/${n.id}`)} style="text-decoration:none;color:inherit">
-        {n.data.image && <img src={u(n.data.image)} alt="" loading="lazy" />}
-        <div class="body"><h3>{n.data.title}</h3><div class="meta">{fmtDate(n.data.date)}</div></div>
-      </a>
-    ))}
-  </div>
-  <p><a href={u('/news')}>All news →</a></p>
+  <section class="block">
+    <div class="wrap tiles">
+      <a class="tile" style="background:var(--bg-alt)" href={u('/squads')}><h3>Squads & coaches</h3><p>Meet this season's athletes, coaches and committee.</p><span class="textlink">Meet the team</span></a>
+      <a class="tile" style="background:var(--bg-alt)" href={u('/results')}><h3>Results</h3><p>How our crews have finished, season by season.</p><span class="textlink">See results</span></a>
+      <a class="tile" style="background:var(--bg-alt)" href={u('/support')}><h3>Support DUBC</h3><p>Help fund new boats and training, or name a boat.</p><span class="textlink">Ways to give</span></a>
+    </div>
+  </section>
 
-  {latest && (
-    <section>
-      <h2>Latest results: {latest.data.event}</h2>
-      <p class="meta">{fmtDate(latest.data.date)}{latest.data.location && ` · ${latest.data.location}`}</p>
-      <div class="table-scroll"><table>
-        <thead><tr><th>Crew</th><th>Category</th><th>Result</th></tr></thead>
-        <tbody>{latest.data.entries.slice(0, 6).map((e) => <tr><td>{e.crew}</td><td>{e.category}</td><td class={medalClass(e.result)}>{e.result}</td></tr>)}</tbody>
-      </table></div>
-      <p><a href={u('/results')}>All results →</a></p>
-    </section>
-  )}
-
-  <div class="band" style="margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;border-radius:var(--radius)">
-    <h2 style="margin-top:0">Thinking of rowing at Durham?</h2>
-    <p>We take beginners and experienced rowers and coxes. Tell us a bit about yourself and a member of the club will get back to you.</p>
-    <a class="btn" href={u('/join')}>Ask about joining</a>
-  </div>
+  <section class="block alt">
+    <div class="wrap">
+      <h2 class="center">Latest news</h2>
+      <div class="grid" style="margin-top:40px">
+        {news.map((n) => (
+          <a class="card" href={u(`/news/${n.id}`)}>
+            {n.data.image && <img src={u(n.data.image)} alt="" loading="lazy" />}
+            <p class="meta" style="margin:0 0 4px">{fmtDate(n.data.date)}</p>
+            <h3>{n.data.title}</h3>
+          </a>
+        ))}
+      </div>
+      <p class="center" style="margin-top:32px"><a class="textlink" href={u('/news')}>All news</a></p>
+    </div>
+  </section>
 </Base>

@@ -7,10 +7,10 @@ const people = (await getCollection('people', (p) => p.data.season === site.curr
   .sort((a, b) => (a.data.group === b.data.group ? a.data.order - b.data.order : a.data.group.localeCompare(b.data.group)));
 ---
 <Base title="Contact">
-  <h1>Contact us</h1>
-  <p class="prose">For anything about joining, events, sponsorship or alumni, email the club at <a href={`mailto:${site.contactEmail}`}><strong>{site.contactEmail}</strong></a> and we'll make sure it reaches the right person. Interested in rowing with us? <a href={u('/join')}>Use the joining form</a>.</p>
-  <p>{site.address}</p>
-  <h2>Club officers and coaches</h2>
+  <div class="center"><h1>Contact</h1></div>
+  <p class="prose center lead">For anything about joining, events, sponsorship or alumni, email the club at <a href={`mailto:${site.contactEmail}`}><strong>{site.contactEmail}</strong></a> and we'll make sure it reaches the right person. Interested in rowing with us? <a href={u('/join')}>Use the joining form</a>.</p>
+  <p class="center muted">{site.address}</p>
+  <h2 style="margin-top:64px;font-size:1.8rem">Club officers and coaches</h2>
   <div class="table-scroll"><table>
     <thead><tr><th>Name</th><th>Role</th><th>Email</th></tr></thead>
     <tbody>{people.map((p) => <tr><td>{p.data.name}</td><td>{p.data.role}</td><td><a href={`mailto:${p.data.email}`}>{p.data.email}</a></td></tr>)}</tbody>
