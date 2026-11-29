@@ -12,7 +12,7 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
       <p class="lead">One of the UK's leading university rowing clubs. Whether you've rowed for years or never sat in a boat, there's a place for you here.</p>
       <div class="actions">
         <a class="pill" href={u('/join')}>Join DUBC</a>
-        <a class="textlink" href={u('/support')}>Support the club</a>
+        <a class="pill outline" href={u('/support')}>Donate</a>
       </div>
     </div>
   </section>

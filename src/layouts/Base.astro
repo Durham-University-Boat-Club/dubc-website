@@ -26,6 +26,7 @@ const u = (p: string) => base + p;
         <div class="links">
           {links.map(([href, label]) => <a href={u(href)} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
         </div>
+        <a class="pill small outline" href={u('/support')}>Donate</a>
         <a class="pill small" href={u('/join')}>Join</a>
         <button class="menu-toggle" aria-label="Menu" onclick="document.getElementById('top').classList.toggle('open')">Menu</button>
       </nav>
