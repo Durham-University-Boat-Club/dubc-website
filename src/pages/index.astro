@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { u, fmtDate, medalClass } from '../components/lib';
+const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const latest = (await getCollection('results')).sort((a, b) => +b.data.date - +a.data.date)[0];
+---
+<Base>
+  <section slot="hero" class="hero" style={`--hero:url(${u('/images/site/hero.jpg')})`}>
+    <div class="wrap">
+      <h1>Durham University Boat Club</h1>
+      <p>One of the UK's leading university rowing clubs, and a British Rowing High Performance Programme. Whether you've rowed for years or never sat in a boat, there's a place for you here.</p>
+      <div class="actions">
+        <a class="btn light" href={u('/join')}>Join DUBC</a>
+        <a class="btn ghost" href={u('/donate')}>Support the club</a>
+      </div>
+    </div>
+  </section>
+
+  <h2>Latest news</h2>
+  <div class="grid">
+    {news.map((n) => (
+      <a class="card" href={u(`/news/${n.id}`)} style="text-decoration:none;color:inherit">
+        {n.data.image && <img src={u(n.data.image)} alt="" loading="lazy" />}
+        <div class="body"><h3>{n.data.title}</h3><div class="meta">{fmtDate(n.data.date)}</div></div>
+      </a>
+    ))}
+  </div>
+  <p><a href={u('/news')}>All news →</a></p>
+
+  {latest && (
+    <section>
+      <h2>Latest results: {latest.data.event}</h2>
+      <p class="meta">{fmtDate(latest.data.date)}{latest.data.location && ` · ${latest.data.location}`}</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Crew</th><th>Category</th><th>Result</th></tr></thead>
+        <tbody>{latest.data.entries.slice(0, 6).map((e) => <tr><td>{e.crew}</td><td>{e.category}</td><td class={medalClass(e.result)}>{e.result}</td></tr>)}</tbody>
+      </table></div>
+      <p><a href={u('/results')}>All results →</a></p>
+    </section>
+  )}
+
+  <div class="band" style="margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;border-radius:var(--radius)">
+    <h2 style="margin-top:0">Thinking of rowing at Durham?</h2>
+    <p>We take beginners and experienced rowers and coxes. Tell us a bit about yourself and a member of the club will get back to you.</p>
+    <a class="btn" href={u('/join')}>Ask about joining</a>
+  </div>
+</Base>

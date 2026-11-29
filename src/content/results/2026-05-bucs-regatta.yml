@@ -1,0 +1,26 @@
+event: BUCS Regatta
+date: 2026-05-31
+season: "2025-26"
+location: Holme Pierrepont, Nottingham
+report: bucs-regatta-2026
+entries:
+  - { crew: "Women's 4+", category: Championship, result: Gold }
+  - { crew: "Men's 4-", category: Championship, result: Silver }
+  - { crew: "Men's 8+", category: Championship, result: Silver }
+  - { crew: "Men's 2nd 8+", category: Championship, result: "5th (A final)" }
+  - { crew: "Men's lightweight 2-", category: Intermediate, result: Silver }
+  - { crew: "Women's 2-", category: Championship, result: Bronze }
+  - { crew: "Women's 2-", category: Intermediate, result: Silver }
+  - { crew: "Women's 4x", category: Championship, result: "4th (A final)" }
+  - { crew: "Women's lightweight 2x", category: Championship, result: "4th" }
+  - { crew: "Men's 4+ (development squad)", category: Championship, result: "1st (B final)" }
+  - { crew: "Women's 8+", category: Championship, result: Bronze }
+  - { crew: "Women's 2nd 8+", category: Intermediate, result: "5th" }
+  - { crew: "Men's 4+", category: Championship, result: Silver }
+  - { crew: "Men's 4+", category: Intermediate, result: Silver }
+  - { crew: "Men's lightweight 4-", category: Championship, result: Silver }
+  - { crew: "Men's 2-", category: Championship, result: Gold, notes: "Marius Bjorn-Hansen Ahlsand and Will Morgan-Jones" }
+  - { crew: "Men's 2- (second pair)", category: Championship, result: Bronze }
+  - { crew: "Men's lightweight 4x", category: Championship, result: Bronze }
+  - { crew: "Women's 4+", category: Intermediate, result: Silver }
+  - { crew: "Women's 4-", category: Championship, result: "4th" }

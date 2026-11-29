@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import Squad from '../../components/Squad.astro';
+import { getCollection } from 'astro:content';
+export async function getStaticPaths() {
+  const seasons = [...new Set((await getCollection('people')).map((p) => p.data.season))];
+  return seasons.map((season) => ({ params: { season } }));
+}
+const { season } = Astro.params;
+---
+<Base title={`Squads ${season}`}><Squad season={season!} /></Base>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../components/lib';
+---
+<Base title="About">
+  <h1>About DUBC</h1>
+  <p class="prose">Founded in 1877, Durham University Boat Club is one of the UK's leading university rowing clubs and a British Rowing High Performance Programme. Our athletes race at BUCS, Henley Royal Regatta and the major head races, and many go on to represent Great Britain.</p>
+  <img src={u('/images/site/tyne.jpg')} alt="DUBC crews on the River Tyne" style="border-radius:var(--radius);margin:16px 0" />
+  <h2>Facilities</h2>
+  <ul class="prose">
+    <li><strong>Tyne Boathouse</strong> for longer water sessions on the River Tyne.</li>
+    <li><strong>Robert Gillespie Boathouse</strong> on the River Wear in Durham.</li>
+    <li><strong>The Ergo Gallery</strong> with 25 Concept2 Model E ergs and 8 RP3s.</li>
+    <li><strong>Performance Hub</strong> and strength and conditioning gym at Maiden Castle.</li>
+    <li><strong>Sophie Hosking Rowing Tank</strong> for technique work.</li>
+  </ul>
+  <h2>History</h2>
+  <p class="prose">From the first Durham regatta in 1834 and the club's founding in 1877, through our first Henley Royal Regatta win in 1978, to Olympians and world champions today. <a href={u('/about/history')}>Read the club history</a>.</p>
+</Base>

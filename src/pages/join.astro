@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { u } from '../components/lib';
+const endpoint = site.joinFormEndpoint;
+const faqs = [
+  ['Do I need to have rowed before?', 'No. Our Development Squad is one of the best novice programmes in the UK, and many of our senior athletes learnt to row at Durham. Experienced rowers and coxes join the senior squads.'],
+  ['What does a training week look like?', 'Senior squads train most days, fitting sessions around lectures. Novices start with fewer sessions and build up through Michaelmas term.'],
+  ['When does it start?', 'Preseason runs before Michaelmas term begins, and novice selection happens early in Michaelmas. Ask us for this year\'s dates using the form below.'],
+  ['Where do we train?', 'On the River Wear in Durham and at the Tyne Boathouse, with land training at Maiden Castle and the Graham Sports Centre.'],
+  ['Can I cox?', 'Yes. Coxes are treated as high-performance athletes, with their own coaching and selection pathway.'],
+];
+---
+<Base title="Join DUBC" description="How to join Durham University Boat Club, for beginners, experienced rowers and coxes.">
+  <h1>Join DUBC</h1>
+  <p class="prose">Whether you're a prospective student, a fresher who has never rowed, or an experienced rower or cox, the quickest way to find out more is to send us a message. We'll reply from <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+
+  <ol class="steps">
+    <li><strong>Send us a message</strong><br />Tell us your experience and when you're coming to Durham.</li>
+    <li><strong>We'll get in touch</strong><br />A member of the club will reply with dates for taster sessions or preseason.</li>
+    <li><strong>Come and try it</strong><br />Join a session, meet the squad and the coaches.</li>
+  </ol>
+
+  <h2 id="enquiry">Ask about joining</h2>
+  {endpoint ? (
+    <form class="stack" action={endpoint} method="POST">
+      <label>Name <input name="name" required autocomplete="name" /></label>
+      <label>Email <input name="email" type="email" required autocomplete="email" /></label>
+      <label>I am…
+        <select name="status">
+          <option>A prospective student</option>
+          <option>A current Durham student</option>
+          <option>A parent or school coach</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Rowing experience
+        <select name="experience">
+          <option>Never rowed</option>
+          <option>Some rowing (school, club or college)</option>
+          <option>Experienced rower</option>
+          <option>Cox</option>
+        </select>
+      </label>
+      <label>College (if known) <input name="college" /></label>
+      <label>Your question <textarea name="message" rows="5"></textarea></label>
+      <input type="hidden" name="_subject" value="New joining enquiry from the DUBC website" />
+      <button class="btn" type="submit">Send</button>
+    </form>
+  ) : (
+    <p><a class="btn" href={`mailto:${site.contactEmail}?subject=Joining%20DUBC`}>Email {site.contactEmail}</a></p>
+  )}
+
+  <h2>Common questions</h2>
+  <div class="prose">
+    {faqs.map(([q, a]) => <details><summary><strong>{q}</strong></summary><p>{a}</p></details>)}
+  </div>
+  <p>Read more about <a href={u('/squads')}>our squads and coaches</a> and <a href={u('/about')}>our facilities</a>.</p>
+</Base>

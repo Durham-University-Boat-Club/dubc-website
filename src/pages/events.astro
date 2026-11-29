@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../components/lib';
+const events = [
+  { name: 'NEIRC (North East Indoor Rowing Championships)', when: 'November', text: 'Indoor rowing championships hosted by DUBC at the Graham Sports Centre, with BUCS and open events, relays and Victor Ludorum prizes.' },
+  { name: 'Tyne New Year\'s Head', when: 'January', text: 'The first race of the year, run with Tyne United Rowing Club from Scotswood to Newburn. Proceeds support the club.' },
+  { name: 'The Boat Race of the North', when: 'Spring', text: 'The annual race between Durham and Newcastle universities on the Tyne, first raced in 1997.' },
+  { name: 'Sculling camps', when: 'July and August', text: 'Learn to Row, junior development, junior performance and high performance sculling camps, run by the DUBC coaching team since 2003.' },
+  { name: 'WEHORR Alumni Dinner', when: 'March', text: 'An alumni dinner around the Women\'s Eights Head of the River Race in London.' },
+];
+---
+<Base title="Events">
+  <h1>Events</h1>
+  <p class="notice">This year's dates are being confirmed. Email <a href="mailto:dubc.contact@gmail.com">dubc.contact@gmail.com</a> for details.</p>
+  <div class="grid" style="margin-top:20px">
+    {events.map((e) => <article class="card"><div class="body"><h3>{e.name}</h3><div class="meta">{e.when}</div><p>{e.text}</p></div></article>)}
+  </div>
+</Base>

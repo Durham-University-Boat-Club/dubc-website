@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { u, fmtDate } from '../../components/lib';
+const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="News">
+  <h1>News</h1>
+  <p class="prose">Race reports, club news and our monthly newsletter. Want it in your inbox? <a href={u('/alumni#newsletter')}>Sign up to the newsletter</a>.</p>
+  <div class="grid">
+    {news.map((n) => (
+      <a class="card" href={u(`/news/${n.id}`)} style="text-decoration:none;color:inherit">
+        {n.data.image && <img src={u(n.data.image)} alt="" loading="lazy" />}
+        <div class="body"><h3>{n.data.title}</h3><div class="meta">{fmtDate(n.data.date)}{n.data.newsletter && ' · Newsletter'}</div></div>
+      </a>
+    ))}
+  </div>
+</Base>

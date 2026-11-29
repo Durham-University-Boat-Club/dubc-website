@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+interface Props { title?: string; description?: string; }
+const { title, description = 'Durham University Boat Club: high performance student rowing since 1877.' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.replace(base, '') || '/';
+const links = [
+  ['/squads', 'Squads & Coaches'],
+  ['/results', 'Results'],
+  ['/news', 'News'],
+  ['/events', 'Events'],
+  ['/alumni', 'Alumni'],
+  ['/about', 'About'],
+  ['/donate', 'Donate'],
+  ['/contact', 'Contact'],
+];
+const u = (p: string) => base + p;
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title ? `${title} | ${site.shortName}` : site.clubName}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href={u('/')}>DUBC<small>Durham University Boat Club · Est. 1877</small></a>
+      <details class="menu"><summary>Menu</summary>
+        <nav class="nav" aria-label="Main">
+          {links.map(([href, label]) => <a href={u(href)} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+          <a class="cta" href={u('/join')}>Join DUBC</a>
+        </nav>
+      </details>
+      <nav class="nav" aria-label="Main">
+        {links.map(([href, label]) => <a href={u(href)} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+        <a class="cta" href={u('/join')}>Join DUBC</a>
+      </nav>
+    </div>
+  </header>
+  <slot name="hero" />
+  <main><div class="wrap"><slot /></div></main>
+  <footer class="site-footer">
+    <div class="wrap cols">
+      <div>
+        <strong>{site.clubName}</strong><br />
+        {site.address}<br />
+        <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+      </div>
+      <div>
+        <a href={u('/join')}>Join the club</a><br />
+        <a href={u('/donate')}>Support DUBC</a><br />
+        <a href={u('/alumni')}>Alumni & newsletter</a>
+      </div>
+      <div>
+        <a href={site.social.instagram}>Instagram</a><br />
+        <a href={site.social.facebook}>Facebook</a><br />
+        <a href={site.social.x}>X (Twitter)</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

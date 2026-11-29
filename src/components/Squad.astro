@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import { u, seasonLabel } from './lib';
+interface Props { season: string; }
+const { season } = Astro.props;
+const all = await getCollection('people');
+const seasons = [...new Set(all.map((p) => p.data.season))].sort().reverse();
+const people = all.filter((p) => p.data.season === season).sort((a, b) => a.data.order - b.data.order);
+const groups: [string, string][] = [
+  ['coaches', 'Coaching team'],
+  ['committee', 'Exec and committee'],
+  ['mens-squad', "Men's squad"],
+  ['womens-squad', "Women's squad"],
+  ['development-squad', 'Development squad'],
+  ['coxes', 'Coxes'],
+];
+const rendered = await Promise.all(people.map(async (p) => ({ p, Content: (await render(p)).Content })));
+---
+<h1>Squads & coaches {seasonLabel(season)}</h1>
+{seasons.length > 1 && (
+  <nav class="tabs" aria-label="Season">
+    {seasons.map((s, i) => <a href={u(i === 0 ? '/squads' : `/squads/${s}`)} aria-current={s === season ? 'page' : undefined}>{seasonLabel(s)}</a>)}
+  </nav>
+)}
+{groups.map(([key, label]) => {
+  const g = rendered.filter((r) => r.p.data.group === key);
+  return g.length > 0 && (
+    <section>
+      <h2>{label}</h2>
+      <div class="grid">
+        {g.map(({ p, Content }) => (
+          <article class="card person">
+            {p.data.photo ? <img src={u(p.data.photo)} alt={p.data.name} loading="lazy" /> : <img src={u('/favicon.svg')} alt="" />}
+            <div class="body">
+              <h3>{p.data.name}</h3>
+              <div class="meta">{p.data.role}{p.data.years && ` · ${p.data.years}`}</div>
+              <details><summary>About</summary><Content /></details>
+              {p.data.email && <p><a href={`mailto:${p.data.email}`}>{p.data.email}</a></p>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+})}

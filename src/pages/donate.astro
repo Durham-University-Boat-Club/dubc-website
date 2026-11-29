@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { u } from '../components/lib';
+// Add or change examples here. Boat prices are from the club's fundraising plan.
+const examples = [
+  ['Any amount', 'Goes towards new equipment and subsidised training, so cost is never a barrier to rowing.'],
+  ['£8,000', 'Buys a new single scull, which you can name.'],
+  ['£40,000', 'Buys a new racing eight, which you can name.'],
+];
+---
+<Base title="Support DUBC" description="How to donate to Durham University Boat Club, and where your money goes.">
+  <h1>Support DUBC</h1>
+  <p class="prose">DUBC is a student club. Donations from alumni, parents and friends pay for the boats, blades and training camps that let our athletes compete with the best in the country. Every gift, large or small, goes to the boat club.</p>
+
+  <h2>How giving works</h2>
+  <ol class="steps">
+    <li><strong>Choose an amount</strong><br />Give once, or set up a monthly gift. Regular gifts help us plan equipment purchases.</li>
+    <li><strong>Give through Durham University</strong><br />Donations are made securely through the University's giving page and passed to DUBC. If you're a UK taxpayer, add Gift Aid on the form to make your gift worth 25% more.</li>
+    <li><strong>Tell us if it's for something specific</strong><br />Optional: if your gift is for a particular boat, crew or camp, email <a href={`mailto:${site.fundraisingContact}?subject=My%20donation%20to%20DUBC`}>our Alumni and Fundraising Officer</a> so we can thank you and use it as you'd like.</li>
+  </ol>
+  <p class="actions"><a class="btn" href={site.donateUrl}>Donate now</a> <a class="btn ghost" href={`mailto:${site.contactEmail}?subject=Donating%20to%20DUBC`} style="color:var(--palatinate)">Ask us a question</a></p>
+
+  <h2>What your gift makes possible</h2>
+  <div class="table-scroll"><table>
+    <tbody>{examples.map(([amt, what]) => <tr><th style="width:120px">{amt}</th><td>{what}</td></tr>)}</tbody>
+  </table></div>
+
+  <div class="band" style="padding:24px;border-radius:var(--radius)">
+    <h2 style="margin-top:0">Name a boat</h2>
+    <p class="prose">A gift that covers the cost of a new boat lets you name it, after yourself, a crew, or someone you'd like to remember. Singles start at around £8,000 and eights at around £40,000. Groups of alumni often club together. <a href={`mailto:${site.fundraisingContact}?subject=Naming%20a%20boat`}>Get in touch</a> to talk it through.</p>
+  </div>
+
+  <h2>Our plan to 2027</h2>
+  <p class="prose">DUBC turns 150 in 2027. Our five-year equipment plan, started in 2020, aims to renew the fleet in time for the anniversary. <a href={u('/files/fundraising-roadmap.pdf')}>Read the fundraising roadmap (PDF)</a>.</p>
+</Base>

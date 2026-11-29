@@ -1,0 +1,110 @@
+# Editing screen for the media secretary: sign in at https://app.pagescms.org with GitHub.
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: news
+    label: News & newsletters
+    type: collection
+    path: src/content/news
+    filename: "{year}-{month}-{primary}.md"
+    view:
+      fields: [title, date]
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: image, label: Cover photo, type: image }
+      - { name: summary, label: One-line summary, type: string }
+      - { name: newsletter, label: This is a monthly newsletter, type: boolean }
+      - { name: body, label: Article, type: rich-text }
+
+  - name: people
+    label: Squads & coaches
+    type: collection
+    path: src/content/people
+    filename: "{fields.season}-{primary}.md"
+    view:
+      fields: [name, role, season, group]
+      search: [name, role]
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: role, label: Role (e.g. Head Coach, Men's Captain, Stroke), type: string }
+      - name: group
+        label: Section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: coaches, label: Coaching team }
+            - { value: committee, label: Exec and committee }
+            - { value: mens-squad, label: Men's squad }
+            - { value: womens-squad, label: Women's squad }
+            - { value: development-squad, label: Development squad }
+            - { value: coxes, label: Coxes }
+      - { name: season, label: Season (e.g. 2027-28), type: string, required: true }
+      - { name: order, label: Order on page (1 = first), type: number }
+      - { name: years, label: Years at DUBC (e.g. 2024 to present), type: string }
+      - { name: photo, label: Photo, type: image }
+      - { name: email, label: Email, type: string }
+      - { name: body, label: Bio, type: rich-text }
+
+  - name: results
+    label: Race results
+    type: collection
+    path: src/content/results
+    format: yaml
+    filename: "{year}-{month}-{primary}.yml"
+    view:
+      fields: [event, date, season]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: event, label: Event, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: season, label: Season (e.g. 2026-27), type: string, required: true }
+      - { name: location, label: Location, type: string }
+      - { name: report, label: Race report (news file name, without .md), type: string }
+      - name: entries
+        label: Crews
+        type: object
+        list: true
+        fields:
+          - { name: crew, label: Crew (e.g. Men's 8+), type: string, required: true }
+          - { name: category, label: Category (e.g. Championship), type: string }
+          - { name: result, label: Result (e.g. Gold, 4th, A final), type: string, required: true }
+          - { name: time, label: Time, type: string }
+          - { name: notes, label: Notes, type: string }
+
+  - name: pages
+    label: Other pages
+    type: collection
+    path: src/content/pages
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: path, label: Web address (e.g. about/history), type: string, required: true }
+      - { name: body, label: Content, type: rich-text }
+
+  - name: settings
+    label: Club settings
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: clubName, label: Club name, type: string }
+      - { name: shortName, label: Short name, type: string }
+      - { name: contactEmail, label: Club contact email, type: string }
+      - { name: currentSeason, label: Current season shown on Squads page (e.g. 2026-27), type: string }
+      - { name: address, label: Address, type: string }
+      - { name: joinFormEndpoint, label: Join form address (Formspree or similar), type: string }
+      - { name: newsletterSignupUrl, label: Newsletter sign-up link, type: string }
+      - { name: donateUrl, label: Donate button link, type: string }
+      - { name: fundraisingContact, label: Fundraising contact email, type: string }
+      - name: social
+        label: Social links
+        type: object
+        fields:
+          - { name: instagram, type: string }
+          - { name: facebook, type: string }
+          - { name: x, label: X (Twitter), type: string }

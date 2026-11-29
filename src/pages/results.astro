@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { u, fmtDate, seasonLabel, medalClass } from '../components/lib';
+const results = (await getCollection('results')).sort((a, b) => +b.data.date - +a.data.date);
+const seasons = [...new Set(results.map((r) => r.data.season))];
+---
+<Base title="Race Results" description="Durham University Boat Club race results by season.">
+  <h1>Race results</h1>
+  <p class="prose">How DUBC crews have finished at major events, newest first.</p>
+  {seasons.map((s) => (
+    <section>
+      <h2>{seasonLabel(s)} season</h2>
+      {results.filter((r) => r.data.season === s).map((r) => (
+        <article style="margin-bottom:32px">
+          <h3>{r.data.event}</h3>
+          <p class="meta">{fmtDate(r.data.date)}{r.data.location && ` · ${r.data.location}`}{r.data.report && <> · <a href={u(`/news/${r.data.report}`)}>Race report</a></>}</p>
+          <div class="table-scroll"><table>
+            <thead><tr><th>Crew</th><th>Category</th><th>Result</th><th>Time</th></tr></thead>
+            <tbody>{r.data.entries.map((e) => (
+              <tr><td>{e.crew}{e.notes && <div class="meta">{e.notes}</div>}</td><td>{e.category}</td><td class={medalClass(e.result)}>{e.result}</td><td>{e.time}</td></tr>
+            ))}</tbody>
+          </table></div>
+        </article>
+      ))}
+    </section>
+  ))}
+</Base>

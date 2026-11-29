@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { getCollection } from 'astro:content';
+import { u, fmtDate } from '../components/lib';
+const letters = (await getCollection('news', (n) => !!n.data.newsletter)).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="Alumni">
+  <h1>Alumni</h1>
+  <p class="prose">Once DUBC, always DUBC. Stay in touch with the club, come back for races and dinners, and help the next generation of Durham rowers.</p>
+
+  <h2 id="newsletter">Monthly newsletter</h2>
+  <p class="prose">Every month we send alumni, parents and friends a short update on results, news and upcoming events.</p>
+  {site.newsletterSignupUrl
+    ? <p><a class="btn" href={site.newsletterSignupUrl}>Sign up to the newsletter</a></p>
+    : <p><a class="btn" href={`mailto:${site.contactEmail}?subject=Add%20me%20to%20the%20DUBC%20newsletter`}>Sign up to the newsletter</a></p>}
+  {letters.length > 0 && <ul>{letters.map((l) => <li><a href={u(`/news/${l.id}`)}>{l.data.title}</a> · {fmtDate(l.data.date)}</li>)}</ul>}
+
+  <h2>The 1877 Club</h2>
+  <p class="prose">The 1877 Club is DUBC's official alumni club, organising socials and networking, supporting current students and entering alumni crews at Henley. <a href="http://www.1877.co.uk/">Visit the 1877 Club</a>.</p>
+
+  <h2>Remembering Finn Abberton</h2>
+  <p class="prose">Finn Abberton (1995 to 2017) was a much-loved member of DUBC. The club continues to raise money for mental health charities in his memory. <a href={u('/alumni/finn-abberton')}>Read more</a>.</p>
+
+  <h2>Support the club</h2>
+  <p class="prose"><a href={u('/donate')}>Find out how donations help DUBC</a>.</p>
+</Base>
