@@ -86,6 +86,7 @@ content:
       - { name: event, label: Event, type: string, required: true }
       - { name: date, label: Date (first day), type: date, required: true }
       - { name: endDate, label: Last day (for events over more than one day), type: date }
+      - { name: tbc, label: Date not confirmed yet (shows TBC), type: boolean }
       - { name: season, label: Season (e.g. 2026-27), type: string, required: true }
       - { name: location, label: Location, type: string }
       - { name: link, label: Event website, type: string }

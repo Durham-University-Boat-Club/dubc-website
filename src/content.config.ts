@@ -43,6 +43,7 @@ const results = defineCollection({
     season: z.string(),
     location: z.string().optional(),
     endDate: z.coerce.date().optional(),
+    tbc: z.boolean().optional(), // date not yet confirmed by the organisers
     link: z.string().optional(), // event website
     report: z.string().optional(), // slug of a news post
     entries: z.array(z.object({

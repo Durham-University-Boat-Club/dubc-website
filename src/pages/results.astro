@@ -8,8 +8,9 @@ const all = await getCollection('results');
 const upcoming = all.filter((r) => (r.data.endDate ?? r.data.date) >= today).sort((a, b) => +a.data.date - +b.data.date);
 const past = all.filter((r) => (r.data.endDate ?? r.data.date) < today).sort((a, b) => +b.data.date - +a.data.date);
 const seasons = [...new Set(past.map((r) => r.data.season))];
-const short = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-const range = (r: any) => r.endDate ? `${short(r.date)} to ${short(r.endDate)}` : short(r.date);
+const short = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+const yr = (d: Date) => d.getFullYear();
+const range = (r: any) => (r.endDate ? `${short(r.date)} to ${short(r.endDate)}` : short(r.date)) + ` ${yr(r.endDate ?? r.date)}`;
 ---
 <Base title="Races" description="DUBC's racing calendar and results, season by season.">
   <PageHero slot="hero" title="Races" subtitle="Schedule and results" page="races" />
@@ -20,10 +21,11 @@ const range = (r: any) => r.endDate ? `${short(r.date)} to ${short(r.endDate)}` 
       <div class="table-scroll"><table class="upcoming">
         <thead><tr><th>Date</th><th>Event</th><th>Where</th></tr></thead>
         <tbody>{upcoming.map((r) => (
-          <tr><td>{range(r.data)}</td><td>{r.data.link ? <a href={r.data.link}>{r.data.event}</a> : r.data.event}</td><td class="muted">{r.data.location}</td></tr>
+          <tr><td>{range(r.data)}{r.data.tbc && <span class="tag" style="margin-left:6px">TBC</span>}</td><td>{r.data.link ? <a href={r.data.link}>{r.data.event}</a> : r.data.event}</td><td class="muted">{r.data.location}</td></tr>
         ))}</tbody>
       </table></div>
     ) : <p class="muted">This season's racing calendar will be posted here soon.</p>}
+    {upcoming.some((r) => r.data.tbc) && <p class="meta" style="margin-top:12px">TBC: date expected but not yet confirmed by the organisers.</p>}
   </section>
 
   {seasons.map((s) => (
