@@ -1,5 +1,5 @@
 ---
-import Banner from '../../components/Banner.astro';
+import PageHero from '../../components/PageHero.astro';
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { u, fmtDate } from '../../components/lib';
@@ -10,10 +10,8 @@ const rest = news.filter((n) => n !== featured);
 const used = Object.keys(squadLabels).filter((k) => news.some((n) => n.data.squads.includes(k as any)));
 ---
 <Base title="News">
-  <div class="center"><h1>News</h1><p class="lead">Race reports, club news and our monthly newsletter.</p></div>
-  <Banner page="news" />
-
-  <a class="featured" href={u(`/news/${featured.id}`)} style="margin-top:48px">
+  <PageHero slot="hero" title="News" subtitle="Race reports, club news and our monthly newsletter" page="news" />
+  <a class="featured" href={u(`/news/${featured.id}`)}>
     {featured.data.image && <img src={u(featured.data.image)} alt="" />}
     <div>
       <p class="meta" style="margin:0 0 8px">{fmtDate(featured.data.date)}</p>

@@ -1,6 +1,8 @@
 ---
+import PageHero from '../../components/PageHero.astro';
+import { seasonLabel } from '../../components/lib';
 import Base from '../../layouts/Base.astro';
 import Squad from '../../components/Squad.astro';
 import site from '../../data/site.json';
 ---
-<Base title="Squads & Coaches"><Squad season={site.currentSeason} /></Base>
+<Base title="Squads & Coaches"><PageHero slot="hero" title="Squads & coaches" subtitle={`${seasonLabel(site.currentSeason)} season`} page="squads" /><Squad season={site.currentSeason} /></Base>

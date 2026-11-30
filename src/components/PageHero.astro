@@ -1,0 +1,14 @@
+---
+import banners from '../data/banners.json';
+import { u } from './lib';
+interface Props { title: string; subtitle?: string; page?: string; image?: string; focus?: string; }
+const { title, subtitle, page } = Astro.props;
+const b = page ? (banners as Record<string, any>)[page] ?? {} : Astro.props;
+const img = b.image ? u(b.image) : null;
+---
+<section class={`page-hero ${img ? '' : 'plain'}`} style={img ? `--bg:url('${img}');--focus:${b.focus ?? 'center'}` : ''}>
+  <div class="wrap">
+    <h1>{title}</h1>
+    {subtitle && <p>{subtitle}</p>}
+  </div>
+</section>

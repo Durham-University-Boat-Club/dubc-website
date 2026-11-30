@@ -1,5 +1,5 @@
 ---
-import Banner from '../components/Banner.astro';
+import PageHero from '../components/PageHero.astro';
 import Base from '../layouts/Base.astro';
 import { u } from '../components/lib';
 const facts = [['1877', 'Founded'], ['1978', 'First Henley win'], ['Olympians', 'Since 1952']];
@@ -11,11 +11,8 @@ const events = [
 ];
 ---
 <Base title="About">
-  <div class="center">
-    <h1>About DUBC</h1>
-    <p class="lead">A British Rowing High Performance Programme, training on the Wear and the Tyne, and one of the UK's top student rowing clubs.</p>
-  </div>
-  <Banner page="about" />
+  <PageHero slot="hero" title="About DUBC" page="about" />
+  <p class="lead intro">A British Rowing High Performance Programme, training on the Wear and the Tyne, and one of the UK's top student rowing clubs.</p>
   <div class="tiles" style="margin:48px 0">
     {facts.map(([a, b]) => <div class="tile center" style="background:var(--bg-alt)"><h2 style="margin:0;color:var(--palatinate-ink)">{a}</h2><p style="margin:0">{b}</p></div>)}
   </div>

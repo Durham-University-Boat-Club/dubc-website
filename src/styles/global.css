@@ -158,6 +158,12 @@ dialog.bio .close { position: absolute; top: 12px; right: 12px; border: 0; backg
 form.stack .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 520px) { form.stack .two { grid-template-columns: 1fr; } }
 
-/* Banner photo under each page title */
-.banner { width: 100%; aspect-ratio: 21/9; object-fit: cover; border-radius: var(--radius); margin: 40px 0 56px; }
-@media (max-width: 760px) { .banner { aspect-ratio: 16/10; margin: 28px 0 40px; } }
+
+/* Page hero: photo with the title on top */
+.page-hero { position: relative; display: grid; place-items: center; text-align: center; min-height: clamp(240px, 32vw, 420px); color: #fff; background: linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.42)), var(--bg) center var(--focus, center) / cover no-repeat; }
+.page-hero h1 { color: #fff; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; font-size: clamp(2rem, 5.5vw, 4rem); margin: 0; text-shadow: 0 2px 24px rgba(0,0,0,.25); }
+.page-hero p { margin: 10px 0 0; font-size: clamp(1rem, 1.8vw, 1.3rem); font-weight: 500; letter-spacing: .02em; opacity: .92; }
+.page-hero.plain { background: var(--palatinate-soft); color: var(--ink); }
+.page-hero.plain h1 { color: var(--ink); text-shadow: none; }
+.page-hero + main.page { padding-top: 56px; }
+.intro { text-align: center; }

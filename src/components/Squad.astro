@@ -1,5 +1,4 @@
 ---
-import Banner from './Banner.astro';
 import { getCollection, render } from 'astro:content';
 import { u, seasonLabel } from './lib';
 interface Props { season: string; }
@@ -20,8 +19,6 @@ const rendered = await Promise.all(people.map(async (p) => ({ p, Content: (await
 const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
 const sub = (d: any) => [d.year, d.college, d.seat].filter(Boolean).join(' · ');
 ---
-<div class="center"><h1>Squads & coaches</h1><p class="lead">{seasonLabel(season)} season</p></div>
-<Banner page="squads" />
 {seasons.length > 1 && (
   <nav class="tabs" aria-label="Season">
     {seasons.map((s, i) => <a href={u(i === 0 ? '/squads' : `/squads/${s}`)} aria-current={s === season ? 'page' : undefined}>{seasonLabel(s)}</a>)}

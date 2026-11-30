@@ -1,4 +1,6 @@
 ---
+import PageHero from '../../components/PageHero.astro';
+import { seasonLabel } from '../../components/lib';
 import Base from '../../layouts/Base.astro';
 import Squad from '../../components/Squad.astro';
 import { getCollection } from 'astro:content';
@@ -8,4 +10,4 @@ export async function getStaticPaths() {
 }
 const { season } = Astro.params;
 ---
-<Base title={`Squads ${season}`}><Squad season={season!} /></Base>
+<Base title={`Squads ${season}`}><PageHero slot="hero" title="Squads & coaches" subtitle={`${seasonLabel(season!)} season`} page="squads" /><Squad season={season!} /></Base>

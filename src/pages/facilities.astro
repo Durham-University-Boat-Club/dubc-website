@@ -1,12 +1,12 @@
 ---
-import Banner from '../components/Banner.astro';
+import PageHero from '../components/PageHero.astro';
 import Base from '../layouts/Base.astro';
 import data from '../data/facilities.json';
 import { u } from '../components/lib';
 ---
 <Base title="Facilities" description="DUBC's boathouses, fleet, ergo gallery, gym and rowing tank.">
-  <div class="center"><h1>Facilities</h1><p class="lead">{data.intro}</p></div>
-  <Banner page="facilities" />
+  <PageHero slot="hero" title="Facilities" page="facilities" />
+  <p class="lead intro">{data.intro}</p>
   <div class="features">
     {data.items.map((f, i) => (
       <section class={`feature ${i % 2 ? 'flip' : ''}`}>

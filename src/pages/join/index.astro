@@ -1,5 +1,5 @@
 ---
-import Banner from '../../components/Banner.astro';
+import PageHero from '../../components/PageHero.astro';
 import Base from '../../layouts/Base.astro';
 import site from '../../data/site.json';
 import { u } from '../../components/lib';
@@ -14,11 +14,8 @@ const faqs = [
 ];
 ---
 <Base title="Join DUBC" description="Prospective athletes: tell Durham University Boat Club about yourself.">
-  <div class="center">
-    <h1>Join DUBC</h1>
-    <p class="lead">Beginners, experienced rowers and coxes are all welcome. Tell us about yourself and a coach or club member will be in touch.</p>
-  </div>
-  <Banner page="join" />
+  <PageHero slot="hero" title="Join DUBC" page="join" />
+  <p class="lead intro">Beginners, experienced rowers and coxes are all welcome. Tell us about yourself and a coach or club member will be in touch.</p>
   <ol class="steps">
     <li><strong>Fill in the form</strong><br /><span class="muted">It takes two minutes. Only your name and email are required.</span></li>
     <li><strong>We'll reply</strong><br /><span class="muted">With dates for taster sessions, preseason or a visit.</span></li>

@@ -1,5 +1,5 @@
 ---
-import Banner from '../components/Banner.astro';
+import PageHero from '../components/PageHero.astro';
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 import { getCollection } from 'astro:content';
@@ -8,8 +8,7 @@ const people = (await getCollection('people', (p) => p.data.season === site.curr
   .sort((a, b) => (a.data.group === b.data.group ? a.data.order - b.data.order : a.data.group.localeCompare(b.data.group)));
 ---
 <Base title="Contact">
-  <div class="center"><h1>Contact</h1></div>
-  <Banner page="contact" />
+  <PageHero slot="hero" title="Contact" page="contact" />
   <p class="prose center lead">For anything about joining, events, sponsorship or alumni, email the club at <a href={`mailto:${site.contactEmail}`}><strong>{site.contactEmail}</strong></a> or the club secretary at <a href={`mailto:${site.secretaryEmail}`}><strong>{site.secretaryEmail}</strong></a>, and we'll make sure it reaches the right person. Interested in rowing with us? <a href={u('/join')}>Use the joining form</a>.</p>
   <p class="center muted">{site.address}</p>
   <h2 style="margin-top:64px;font-size:1.8rem">Club officers and coaches</h2>

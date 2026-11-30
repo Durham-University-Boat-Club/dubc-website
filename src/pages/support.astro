@@ -1,16 +1,15 @@
 ---
-import Banner from '../components/Banner.astro';
+import PageHero from '../components/PageHero.astro';
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 import { u } from '../components/lib';
 ---
 <Base title="Support DUBC" description="How to donate to Durham University Boat Club, and stay in touch as an alumnus.">
+  <PageHero slot="hero" title="Support DUBC" page="support" />
   <div class="center">
-    <h1>Support DUBC</h1>
     <p class="lead">Donations from alumni, parents and friends pay for the boats and training that let our athletes race with the best in the country.</p>
     <div class="actions" style="justify-content:center"><a class="pill" href={site.donateUrl}>Donate</a></div>
   </div>
-  <Banner page="support" />
 
   <ol class="steps">
     <li><strong>Choose an amount</strong><br /><span class="muted">Give once, or monthly. Regular gifts help us plan new equipment.</span></li>

@@ -1,5 +1,5 @@
 ---
-import Banner from '../components/Banner.astro';
+import PageHero from '../components/PageHero.astro';
 import Base from '../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
@@ -8,4 +8,4 @@ export async function getStaticPaths() {
 const { page } = Astro.props;
 const { Content } = await render(page);
 ---
-<Base title={page.data.title}><div class="center"><h1>{page.data.title}</h1></div>{page.data.banner && <Banner image={page.data.banner} alt="" />}<article class="prose"><Content /></article></Base>
+<Base title={page.data.title}><PageHero slot="hero" title={page.data.title} image={page.data.banner} /><article class="prose"><Content /></article></Base>
