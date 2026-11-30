@@ -134,6 +134,16 @@ content:
     path: src/data/banners.json
     format: json
     fields:
+      - name: home
+        label: Home page
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: Description of the photo (for screen readers), type: string }
+          - name: focus
+            label: Keep this part of the photo in view
+            type: select
+            options: { values: [top, center, bottom] }
       - name: squads
         label: Squads & coaches
         type: object

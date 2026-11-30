@@ -2,23 +2,23 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { u, fmtDate } from '../components/lib';
+import banners from '../data/banners.json';
 const all = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
 const featured = all.find((n) => n.data.featured) ?? all[0];
 const news = all.filter((n) => n !== featured).slice(0, 3);
 ---
 <Base bare>
-  <section class="hero">
+  <section class="home-hero" style={`--bg:url('${u(banners.home.image)}');--focus:${banners.home.focus}`} aria-label={banners.home.alt}>
     <div class="wrap">
-      <p class="muted" style="font-weight:600;letter-spacing:.02em">EST. 1877</p>
+      <p class="eyebrow">EST. 1877</p>
       <h1>Durham University<br />Boat Club</h1>
-      <p class="lead">One of the UK's leading university rowing clubs. Whether you've rowed for years or never sat in a boat, there's a place for you here.</p>
+      <p class="sub">One of the UK's leading university rowing clubs. Whether you've rowed for years or never sat in a boat, there's a place for you here.</p>
       <div class="actions">
         <a class="pill" href={u('/join')}>Join DUBC</a>
-        <a class="pill outline" href={u('/support')}>Donate</a>
+        <a class="pill outline-light" href={u('/support')}>Donate</a>
       </div>
     </div>
   </section>
-  <div class="hero-img"><img src={u('/images/site/hero.jpg')} alt="DUBC athletes at BUCS Regatta 2026" /></div>
 
   <section class="block">
     <div class="wrap tiles">
