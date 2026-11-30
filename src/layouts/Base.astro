@@ -21,7 +21,7 @@ const u = (p: string) => base + p;
 <body>
   <header class="site-header" id="top">
     <div class="wrap">
-      <a class="brand" href={u('/')}><span class="dot"></span>DUBC</a>
+      <a class="brand" href={u('/')}><img src={u('/images/site/dubc-logo.png')} alt="Durham University Boat Club" width="99" height="48" /></a>
       <nav class="nav" aria-label="Main">
         <div class="links">
           {links.map(([href, label]) => <a href={u(href)} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
@@ -38,6 +38,7 @@ const u = (p: string) => base + p;
       <span>© Durham University Boat Club · Est. 1877 · Maiden Castle, Durham DH1 3SE</span>
       <nav>
         <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+        <a href={`mailto:${site.secretaryEmail}`}>{site.secretaryEmail}</a>
         <a href={u('/contact')}>Contact</a>
         <a href={site.social.instagram}>Instagram</a>
         <a href={site.social.facebook}>Facebook</a>

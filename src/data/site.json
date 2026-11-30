@@ -2,6 +2,7 @@
   "clubName": "Durham University Boat Club",
   "shortName": "DUBC",
   "contactEmail": "dubc.contact@gmail.com",
+  "secretaryEmail": "dubc.secretary@durham.ac.uk",
   "currentSeason": "2026-27",
   "address": "Durham University Boat Club, Maiden Castle, Durham, DH1 3SE",
   "joinFormEndpoint": "https://formsubmit.co/dubc.contact@gmail.com",

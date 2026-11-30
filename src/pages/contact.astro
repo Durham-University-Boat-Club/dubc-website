@@ -8,7 +8,7 @@ const people = (await getCollection('people', (p) => p.data.season === site.curr
 ---
 <Base title="Contact">
   <div class="center"><h1>Contact</h1></div>
-  <p class="prose center lead">For anything about joining, events, sponsorship or alumni, email the club at <a href={`mailto:${site.contactEmail}`}><strong>{site.contactEmail}</strong></a> and we'll make sure it reaches the right person. Interested in rowing with us? <a href={u('/join')}>Use the joining form</a>.</p>
+  <p class="prose center lead">For anything about joining, events, sponsorship or alumni, email the club at <a href={`mailto:${site.contactEmail}`}><strong>{site.contactEmail}</strong></a> or the club secretary at <a href={`mailto:${site.secretaryEmail}`}><strong>{site.secretaryEmail}</strong></a>, and we'll make sure it reaches the right person. Interested in rowing with us? <a href={u('/join')}>Use the joining form</a>.</p>
   <p class="center muted">{site.address}</p>
   <h2 style="margin-top:64px;font-size:1.8rem">Club officers and coaches</h2>
   <div class="table-scroll"><table>

@@ -135,6 +135,7 @@ content:
       - { name: clubName, label: Club name, type: string }
       - { name: shortName, label: Short name, type: string }
       - { name: contactEmail, label: Club contact email, type: string }
+      - { name: secretaryEmail, label: Club secretary email, type: string }
       - { name: currentSeason, label: Current season shown on Squads page (e.g. 2026-27), type: string }
       - { name: address, label: Address, type: string }
       - { name: joinFormEndpoint, label: Join form address (enquiries are emailed via this service), type: string }
