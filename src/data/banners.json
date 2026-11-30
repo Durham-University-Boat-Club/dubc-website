@@ -1,0 +1,10 @@
+{
+  "squads": { "image": "/images/banners/squads.jpg", "alt": "The DUBC squad together on the riverbank", "focus": "center" },
+  "races": { "image": "/images/banners/races.jpg", "alt": "A DUBC eight racing", "focus": "center" },
+  "news": { "image": "/images/banners/news.jpg", "alt": "DUBC athletes celebrating after a race", "focus": "center" },
+  "support": { "image": "/images/banners/support.jpg", "alt": "Naming a new DUBC boat", "focus": "center" },
+  "join": { "image": "/images/banners/join.jpg", "alt": "DUBC athletes celebrating by the river", "focus": "top" },
+  "about": { "image": "/images/banners/about.jpg", "alt": "A DUBC eight seen from above", "focus": "center" },
+  "facilities": { "image": "/images/banners/facilities.jpg", "alt": "Carrying a boat outside the boathouse", "focus": "center" },
+  "contact": { "image": "/images/banners/contact.jpg", "alt": "Durham Castle gatehouse", "focus": "center" }
+}

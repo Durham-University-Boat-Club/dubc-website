@@ -58,7 +58,7 @@ const results = defineCollection({
 // Longer standalone pages (history, memorial pages, etc.). `path` is the page's address, e.g. about/history.
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
-  schema: z.object({ title: z.string(), path: z.string() }),
+  schema: z.object({ title: z.string(), path: z.string(), banner: z.string().optional() }),
 });
 
 export const collections = { news, people, results, pages };

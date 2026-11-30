@@ -1,4 +1,5 @@
 ---
+import Banner from '../../components/Banner.astro';
 import Base from '../../layouts/Base.astro';
 import site from '../../data/site.json';
 import { u } from '../../components/lib';
@@ -17,6 +18,7 @@ const faqs = [
     <h1>Join DUBC</h1>
     <p class="lead">Beginners, experienced rowers and coxes are all welcome. Tell us about yourself and a coach or club member will be in touch.</p>
   </div>
+  <Banner page="join" />
   <ol class="steps">
     <li><strong>Fill in the form</strong><br /><span class="muted">It takes two minutes. Only your name and email are required.</span></li>
     <li><strong>We'll reply</strong><br /><span class="muted">With dates for taster sessions, preseason or a visit.</span></li>

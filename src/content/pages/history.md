@@ -1,6 +1,7 @@
 ---
 title: "Club history"
 path: about/history
+banner: /images/banners/history.jpg
 ---
 
 As a club, we have a deep and rich history, dating back to the founding of Durham University in 1832. Early club records are incomplete and as a result, we have little information about our club prior to the mid 20th century. On this page, we aim to collate information about our club, its members and their achievements, currently up to and including the year 2012, particularly focusing on significant ‘firsts’ for our club but with a view that gaps in information will exist as a result of the age of Durham University Boat Club. This being said, if you do know of anything that we have not included in our efforts to trace back the history of our club, please let us know, either by contacting the current DUBC Media Officer whose email can be found on our [Exec and Committee](/exec-and-committee) page or through the information found on our [Contact Us](/contact) page, as we are keen to ensure our club history is as accurate as possible.

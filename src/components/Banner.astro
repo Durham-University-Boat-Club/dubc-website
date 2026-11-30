@@ -1,0 +1,7 @@
+---
+import banners from '../data/banners.json';
+import { u } from './lib';
+interface Props { page?: string; image?: string; alt?: string; focus?: string; }
+const b = Astro.props.page ? (banners as Record<string, any>)[Astro.props.page] : Astro.props;
+---
+{b?.image && <img class="banner" src={u(b.image)} alt={b.alt ?? ''} style={`object-position:center ${b.focus ?? 'center'}`} />}

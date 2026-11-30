@@ -1,4 +1,5 @@
 ---
+import Banner from '../components/Banner.astro';
 import Base from '../layouts/Base.astro';
 import { u } from '../components/lib';
 const facts = [['1877', 'Founded'], ['1978', 'First Henley win'], ['Olympians', 'Since 1952']];
@@ -14,10 +15,10 @@ const events = [
     <h1>About DUBC</h1>
     <p class="lead">A British Rowing High Performance Programme, training on the Wear and the Tyne, and one of the UK's top student rowing clubs.</p>
   </div>
+  <Banner page="about" />
   <div class="tiles" style="margin:48px 0">
     {facts.map(([a, b]) => <div class="tile center" style="background:var(--bg-alt)"><h2 style="margin:0;color:var(--palatinate-ink)">{a}</h2><p style="margin:0">{b}</p></div>)}
   </div>
-  <img src={u('/images/site/tyne.jpg')} alt="DUBC crews on the River Tyne" style="border-radius:var(--radius);width:100%;aspect-ratio:16/8;object-fit:cover" />
   <div class="prose" style="margin-top:64px">
     <h2>Facilities</h2>
     <p class="muted">Boathouses on the River Wear and the River Tyne, an ergo gallery with 25 Concept2 and 8 RP3 machines, a performance gym at Maiden Castle and the Sophie Hosking Rowing Tank.</p>

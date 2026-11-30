@@ -1,4 +1,5 @@
 ---
+import Banner from '../components/Banner.astro';
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { u, fmtDate, seasonLabel, medalClass } from '../components/lib';
@@ -12,6 +13,7 @@ const range = (r: any) => r.endDate ? `${short(r.date)} to ${short(r.endDate)}` 
 ---
 <Base title="Races" description="DUBC's racing calendar and results, season by season.">
   <div class="center"><h1>Races</h1><p class="lead">Where we're racing next, and how our crews have finished.</p></div>
+  <Banner page="races" />
 
   <section style="margin-top:56px">
     <h2 style="font-size:1.8rem">Coming up</h2>

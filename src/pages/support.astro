@@ -1,4 +1,5 @@
 ---
+import Banner from '../components/Banner.astro';
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 import { u } from '../components/lib';
@@ -9,6 +10,7 @@ import { u } from '../components/lib';
     <p class="lead">Donations from alumni, parents and friends pay for the boats and training that let our athletes race with the best in the country.</p>
     <div class="actions" style="justify-content:center"><a class="pill" href={site.donateUrl}>Donate</a></div>
   </div>
+  <Banner page="support" />
 
   <ol class="steps">
     <li><strong>Choose an amount</strong><br /><span class="muted">Give once, or monthly. Regular gifts help us plan new equipment.</span></li>

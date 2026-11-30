@@ -108,6 +108,7 @@ content:
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: path, label: Web address (e.g. about/history), type: string, required: true }
+      - { name: banner, label: Banner photo under the title, type: image }
       - { name: body, label: Content, type: rich-text }
 
   - name: facilities
@@ -125,6 +126,93 @@ content:
           - { name: name, label: Name, type: string }
           - { name: image, label: Photo, type: image }
           - { name: text, label: Description, type: text }
+
+  - name: banners
+    label: Page banners
+    type: file
+    path: src/data/banners.json
+    format: json
+    fields:
+      - name: squads
+        label: Squads & coaches
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: Description of the photo (for screen readers), type: string }
+          - name: focus
+            label: Keep this part of the photo in view
+            type: select
+            options: { values: [top, center, bottom] }
+      - name: races
+        label: Races
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: Description of the photo (for screen readers), type: string }
+          - name: focus
+            label: Keep this part of the photo in view
+            type: select
+            options: { values: [top, center, bottom] }
+      - name: news
+        label: News
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: Description of the photo (for screen readers), type: string }
+          - name: focus
+            label: Keep this part of the photo in view
+            type: select
+            options: { values: [top, center, bottom] }
+      - name: support
+        label: Support
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: Description of the photo (for screen readers), type: string }
+          - name: focus
+            label: Keep this part of the photo in view
+            type: select
+            options: { values: [top, center, bottom] }
+      - name: join
+        label: Join
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: Description of the photo (for screen readers), type: string }
+          - name: focus
+            label: Keep this part of the photo in view
+            type: select
+            options: { values: [top, center, bottom] }
+      - name: about
+        label: About
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: Description of the photo (for screen readers), type: string }
+          - name: focus
+            label: Keep this part of the photo in view
+            type: select
+            options: { values: [top, center, bottom] }
+      - name: facilities
+        label: Facilities
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: Description of the photo (for screen readers), type: string }
+          - name: focus
+            label: Keep this part of the photo in view
+            type: select
+            options: { values: [top, center, bottom] }
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: Description of the photo (for screen readers), type: string }
+          - name: focus
+            label: Keep this part of the photo in view
+            type: select
+            options: { values: [top, center, bottom] }
 
   - name: settings
     label: Club settings

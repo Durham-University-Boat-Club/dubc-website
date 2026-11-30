@@ -157,3 +157,7 @@ dialog.bio .close { position: absolute; top: 12px; right: 12px; border: 0; backg
 .upcoming td:first-child { white-space: nowrap; }
 form.stack .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 520px) { form.stack .two { grid-template-columns: 1fr; } }
+
+/* Banner photo under each page title */
+.banner { width: 100%; aspect-ratio: 21/9; object-fit: cover; border-radius: var(--radius); margin: 40px 0 56px; }
+@media (max-width: 760px) { .banner { aspect-ratio: 16/10; margin: 28px 0 40px; } }
