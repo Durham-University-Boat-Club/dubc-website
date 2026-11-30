@@ -29,7 +29,7 @@ const faqs = [
       <input type="hidden" name="_subject" value="Prospective athlete: DUBC website" />
       <input type="hidden" name="_next" value={thanks} />
       <input type="hidden" name="_template" value="table" />
-      {site.secretaryEmail && <input type="hidden" name="_cc" value={site.secretaryEmail} />}
+      {site.joinEnquiryCc && <input type="hidden" name="_cc" value={site.joinEnquiryCc} />}
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
       <label>Full name<input name="Name" required autocomplete="name" /></label>
       <label>Email<input name="email" type="email" required autocomplete="email" /></label>
@@ -55,7 +55,7 @@ const faqs = [
       </div>
       <label>Best results or anything else you'd like us to know<textarea name="Message" rows="4"></textarea></label>
       <button class="pill" type="submit">Send to DUBC</button>
-      <p class="muted" style="font-size:.8rem;margin:0">Your details go to the club inbox, {site.contactEmail}, and the club secretary, and are only used to reply to you. You can also email the secretary directly at <a href={`mailto:${site.secretaryEmail}`}>{site.secretaryEmail}</a>.</p>
+      <p class="muted" style="font-size:.8rem;margin:0">Your details go to the club inbox, {site.contactEmail}, the club secretary and the president, and are only used to reply to you. You can also email the secretary directly at <a href={`mailto:${site.secretaryEmail}`}>{site.secretaryEmail}</a>.</p>
     </form>
   ) : (
     <p class="center"><a class="pill" href={`mailto:${site.contactEmail}?subject=Joining%20DUBC`}>Email us about joining</a></p>
