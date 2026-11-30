@@ -170,3 +170,5 @@ form.stack .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .page-hero.plain h1 { color: var(--ink); text-shadow: none; }
 .page-hero + main.page { padding-top: 56px; }
 .intro { text-align: center; }
+
+.squad-photo { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius); }
