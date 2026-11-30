@@ -1,8 +1,8 @@
 {
   "home": {
-    "image": "/images/site/hero.jpg",
-    "alt": "DUBC athletes at BUCS Regatta 2026",
-    "focus": "center"
+    "image": "/images/site/home-pair.jpg",
+    "alt": "A DUBC double sculling on calm water",
+    "focus": "65%"
   },
   "squads": {
     "image": "/images/banners/squads.jpg",
