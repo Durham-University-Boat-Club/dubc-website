@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import { u } from '../../components/lib';
+---
+<Base title="Thanks">
+  <div class="center" style="padding:48px 0">
+    <h1>Thanks for getting in touch</h1>
+    <p class="lead">We've got your details and someone from DUBC will reply soon. In the meantime, meet the team or see how our crews are racing.</p>
+    <div class="actions" style="justify-content:center"><a class="pill" href={u('/squads')}>Meet the squads</a><a class="pill outline" href={u('/results')}>Races</a></div>
+  </div>
+</Base>

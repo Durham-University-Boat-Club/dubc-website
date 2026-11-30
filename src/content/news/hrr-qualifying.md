@@ -1,6 +1,7 @@
 ---
 title: "HRR Qualifying"
 date: 2023-08-01
+squads: [womens, mens]
 ---
 
 On the week of the 19th of June, the Men’s and Women’s squads rendezvoused in Putney, having been training separately for a few weeks, for the annual awarding of the palatinate all-in-ones to the members of our first eights. The occasion also allowed the club to officially name and celebrate the acquisition of two new Filippi eights, one for the men and one for the women. DUBC have begun naming our boats after esteemed alumni who have competed over various Olympics in the years passed. This instalment of boats featured the Tessa Millar and the Roger Brown. It was fantastic to be able to celebrate the achievements of athletes past and present and see lots of other alumni and parents at the event.

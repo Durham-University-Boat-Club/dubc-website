@@ -1,6 +1,7 @@
 ---
 title: "BUCS HEAD 2020 PREPARATIONS PRESIDENT’S REPORT"
 date: 2020-02-21
+squads: [womens, mens, development]
 ---
 
 BUCS Head, the universities’ winter race along the Tyne River in Newcastle, is set to be a stormy event; both the competition and wind will be stiff. Durham University Boat Club has been building towards this event with much anticipation, coming off the back of a very successful Christmas training camp in Seville.

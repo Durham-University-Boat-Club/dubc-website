@@ -2,6 +2,7 @@
 title: "Head Of Charles 2024"
 date: 2024-11-06
 image: /images/news/head-of-charles-2024/c151faf8-03a7-499c-ade8-06e592fc48af.jpg
+squads: [club]
 ---
 
 ![](/images/news/head-of-charles-2024/c151faf8-03a7-499c-ade8-06e592fc48af.jpg)

@@ -19,6 +19,19 @@ content:
       - { name: image, label: Cover photo, type: image }
       - { name: summary, label: One-line summary, type: string }
       - { name: newsletter, label: This is a monthly newsletter, type: boolean }
+      - { name: featured, label: Headline story (shown big on the home and news pages), type: boolean }
+      - name: squads
+        label: Squads (used for the filters on the News page)
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: mens, label: Men's }
+            - { value: womens, label: Women's }
+            - { value: development, label: Development }
+            - { value: coxes, label: Coxes }
+            - { value: alumni, label: Alumni }
+            - { value: club, label: Club }
       - { name: body, label: Article, type: rich-text }
 
   - name: people
@@ -46,6 +59,15 @@ content:
             - { value: coxes, label: Coxes }
       - { name: season, label: Season (e.g. 2027-28), type: string, required: true }
       - { name: order, label: Order on page (1 = first), type: number }
+      - { name: year, label: Year of study (e.g. 2nd year), type: string }
+      - { name: college, label: College, type: string }
+      - { name: course, label: Course, type: string }
+      - name: seat
+        label: Seat
+        type: select
+        options:
+          values: [Stroke side, Bow side, Both sides, Sculler, Cox]
+      - { name: previousClub, label: Previous school or club, type: string }
       - { name: years, label: Years at DUBC (e.g. 2024 to present), type: string }
       - { name: photo, label: Photo, type: image }
       - { name: email, label: Email, type: string }
@@ -62,12 +84,14 @@ content:
       default: { sort: date, order: desc }
     fields:
       - { name: event, label: Event, type: string, required: true }
-      - { name: date, label: Date, type: date, required: true }
+      - { name: date, label: Date (first day), type: date, required: true }
+      - { name: endDate, label: Last day (for events over more than one day), type: date }
       - { name: season, label: Season (e.g. 2026-27), type: string, required: true }
       - { name: location, label: Location, type: string }
+      - { name: link, label: Event website, type: string }
       - { name: report, label: Race report (news file name, without .md), type: string }
       - name: entries
-        label: Crews
+        label: Crews and results (leave empty for upcoming races)
         type: object
         list: true
         fields:
@@ -86,6 +110,22 @@ content:
       - { name: path, label: Web address (e.g. about/history), type: string, required: true }
       - { name: body, label: Content, type: rich-text }
 
+  - name: facilities
+    label: Facilities page
+    type: file
+    path: src/data/facilities.json
+    format: json
+    fields:
+      - { name: intro, label: Introduction, type: text }
+      - name: items
+        label: Facilities
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: image, label: Photo, type: image }
+          - { name: text, label: Description, type: text }
+
   - name: settings
     label: Club settings
     type: file
@@ -97,7 +137,7 @@ content:
       - { name: contactEmail, label: Club contact email, type: string }
       - { name: currentSeason, label: Current season shown on Squads page (e.g. 2026-27), type: string }
       - { name: address, label: Address, type: string }
-      - { name: joinFormEndpoint, label: Join form address (Formspree or similar), type: string }
+      - { name: joinFormEndpoint, label: Join form address (enquiries are emailed via this service), type: string }
       - { name: newsletterSignupUrl, label: Newsletter sign-up link, type: string }
       - { name: donateUrl, label: Donate button link, type: string }
       - { name: fundraisingContact, label: Fundraising contact email, type: string }

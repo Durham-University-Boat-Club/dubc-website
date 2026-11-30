@@ -1,6 +1,7 @@
 ---
 title: "Welcoming 4 new Filippi boats to our growing fleet"
 date: 2022-09-28
+squads: [womens, development]
 ---
 
 Set at DUBC’s Robert Gillespie boathouse at the Maiden Castle Sports Centre in Durham, a group of current athletes, alumni and friends of the boatclub gathered in the sunshine this past Saturday, to mark the addition, and naming, of four new Filippi boats into the Durham fleet. Named after DUBC’s first three Olympians - Sam Hobbs ’52, Diana Bishop ’76 and Tom Bishop ’76 - and a distinguished recent alum, Jock Wishart, the new boats bring the top end of our fleet to parity with the best clubs and universities in the country.

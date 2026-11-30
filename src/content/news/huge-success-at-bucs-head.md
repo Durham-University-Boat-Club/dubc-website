@@ -2,6 +2,7 @@
 title: "Huge Success at BUCS Head"
 date: 2023-02-25
 image: /images/news/huge-success-at-bucs-head/dubc.jpg
+squads: [womens, mens]
 ---
 
 BUCS 4's and 8's Head returned up North for the second year running, racing over the 18th and 19th of February '23. Universities across the country came to the River Tyne, to compete for the Victor Ludorum (VL), as well as capture sacred BUCS points in a sport that has few BUCS affiliated competitions. Durham University Boat Club (DUBC) had big shoes to fill, once again racing on their home waters.

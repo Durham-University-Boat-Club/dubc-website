@@ -1,6 +1,7 @@
 ---
 title: "**CANCELLED** DUBC ALUMNI DINNER 2020"
 date: 2020-03-07
+squads: [womens, mens, alumni]
 ---
 
 The annual DUBC post HORR alumni dinner will be on the 21st March in the Winchester House Club in Putney, next to London Rowing Club.

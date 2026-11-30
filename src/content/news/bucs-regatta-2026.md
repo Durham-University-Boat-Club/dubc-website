@@ -2,6 +2,9 @@
 title: "BUCS Regatta 2026"
 date: 2026-05-31
 image: /images/news/bucs-regatta-2026/bucs-4.jpeg
+squads: [womens, mens, development]
+featured: true
+summary: "Medals across the men's, women's and development squads over four days at Holme Pierrepont."
 ---
 
 **BUCS regatta race report**

@@ -1,6 +1,7 @@
 ---
 title: "A Gold and two Silvers for DUBC rowers at the European Champs"
 date: 2023-09-02
+squads: [womens, mens]
 ---
 
 Following a hugely successful season for both DUBC and GB, 3 members of the squad raced in the final event of the season: the under-23 European championships. Going through the gruelling season-long trialling process, 3 athletes put in strong performances throughout, earned their vest and were selected to represent their country on the highest stage. Coming off a resilient 4th place finish in the Women’s eight at U23 Worlds, Evelyna Davies was selected for the Women’s four in what was her third time representing GB this season. After excellent seasons of their own, George Reed and Gus John were both selected for the men’s eight. Their selection brings the total number of vests won by current DUBC athletes this season to an astonishing 7. The club is immensely proud of all of them.

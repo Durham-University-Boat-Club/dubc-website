@@ -1,6 +1,7 @@
 ---
 title: "Henley Royal Regatta Round up 2021"
 date: 2021-08-15
+squads: [womens]
 ---
 
 Durham’s Henley Campaign saw some great racing from all our crews, with more athletes entered than at any HRR for over a decade.

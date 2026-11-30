@@ -2,16 +2,50 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { u, fmtDate } from '../../components/lib';
+import { squadLabels } from '../../components/tags';
 const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
+const featured = news.find((n) => n.data.featured) ?? news[0];
+const rest = news.filter((n) => n !== featured);
+const used = Object.keys(squadLabels).filter((k) => news.some((n) => n.data.squads.includes(k as any)));
 ---
 <Base title="News">
   <div class="center"><h1>News</h1><p class="lead">Race reports, club news and our monthly newsletter.</p></div>
-  <div class="grid" style="margin-top:48px">
-    {news.map((n) => (
-      <a class="card" href={u(`/news/${n.id}`)} >
+
+  <a class="featured" href={u(`/news/${featured.id}`)} style="margin-top:48px">
+    {featured.data.image && <img src={u(featured.data.image)} alt="" />}
+    <div>
+      <p class="meta" style="margin:0 0 8px">{fmtDate(featured.data.date)}</p>
+      <h2>{featured.data.title}</h2>
+      {featured.data.summary && <p class="muted">{featured.data.summary}</p>}
+      <span class="textlink">Read the story</span>
+    </div>
+  </a>
+
+  <div class="filters" role="group" aria-label="Filter by squad">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    {used.map((k) => <button type="button" data-filter={k} aria-pressed="false">{squadLabels[k]}</button>)}
+    <button type="button" data-filter="newsletter" aria-pressed="false">Newsletters</button>
+  </div>
+
+  <div class="grid">
+    {rest.map((n) => (
+      <a class="card" href={u(`/news/${n.id}`)} data-tags={[...n.data.squads, n.data.newsletter ? 'newsletter' : ''].join(' ')}>
         {n.data.image && <img src={u(n.data.image)} alt="" loading="lazy" />}
-        <p class="meta" style="margin:0 0 4px">{fmtDate(n.data.date)}{n.data.newsletter && ' · Newsletter'}</p><h3>{n.data.title}</h3>
+        <p class="meta" style="margin:0 0 4px">{fmtDate(n.data.date)}{n.data.newsletter && ' · Newsletter'}</p>
+        <h3>{n.data.title}</h3>
       </a>
     ))}
   </div>
+  <p class="center muted" id="none" hidden>No stories in this category yet.</p>
 </Base>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-tags]');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter!;
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    let shown = 0;
+    cards.forEach((c) => { const on = f === 'all' || c.dataset.tags!.split(' ').includes(f); c.hidden = !on; if (on) shown++; });
+    document.getElementById('none')!.hidden = shown > 0;
+  }));
+</script>

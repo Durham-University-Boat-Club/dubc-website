@@ -1,6 +1,7 @@
 ---
 title: "GB TRIALS AND BUCS SMALL BOAT HEAD 2019 PRESIDENT’S REPORT"
 date: 2019-11-04
+squads: [club]
 ---
 
 A weekend of strong performances at GB trials for DUBC and it’s alumni.

@@ -2,6 +2,7 @@
 title: "Victor Ludorum at BUCS Regatta 23"
 date: 2023-05-05
 image: /images/news/victor-ludorum-at-bucs-regatta-23/6483441.jpg
+squads: [womens, mens]
 ---
 
 Last weekend, DUBC travelled down to Holme Pierrepont, Nottingham, to compete at the annual BUCS Regatta. We had a record number of boats and crews entered into the event, with 3 full trailers being driven down. Historically, DUBC had seen great success at the event, winning the Victor Ludorum in multiple consecutive years on both the men and the women’s side. The regatta is always an important event, as it gains the university valuable BUCS points which helps to solidify its position on the national sporting scene. Success at the regatta also aids the boat club financially as it proves to the university that we are still the premier sporting team.

@@ -2,6 +2,7 @@
 title: "DUBC Take On WEHORR"
 date: 2023-03-07
 image: /images/news/dubc-take-on-wehorr/wehorr.jpg
+squads: [womens]
 ---
 
 On the 5th of March DUBC competed at the prestigious Women’s Eights Head of the River event, on the famous Tideway course. Eighteen of our women’s squad travelled down south a few days before to get a feel for the tricky Tideway conditions and lines. With some good final pieces in preparation done through Chiswick to Barnes, this event was hoping to tie off a long winters graft and step on after a great BUCS head.

@@ -1,6 +1,7 @@
 ---
 title: "HENLEY ROYAL REGATTA 2019"
 date: 2019-07-08
+squads: [club]
 ---
 
 A brilliant end to another fantastic year at DUBC with some incredible results for the club at HRR.

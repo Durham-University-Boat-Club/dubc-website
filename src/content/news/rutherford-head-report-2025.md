@@ -2,6 +2,7 @@
 title: "Rutherford Head Report 2025"
 date: 2025-12-01
 image: /images/news/rutherford-head-report-2025/rutherford-div-2-v2-3095--28zf-10596-69367-1-008-29.jpeg
+squads: [womens, mens]
 ---
 
 ![](/images/news/rutherford-head-report-2025/rutherford-div-2-v2-3095--28zf-10596-69367-1-008-29.jpeg)

@@ -1,6 +1,7 @@
 ---
 title: "DUBC raises almost £3,500 for Movember"
 date: 2021-12-01
+squads: [mens]
 ---
 
 This year we decided to fundraise for the men’s health charity, Movember. They raise awareness for men’s health issues such as suicide prevention, testicular cancer and prostate cancer.

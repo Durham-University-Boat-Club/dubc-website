@@ -2,6 +2,7 @@
 title: "Tash Morrice wins Silver at U23 World Championships"
 date: 2022-07-31
 image: /images/news/tash-wins-silver-at-u23-world-championships/mwa02295--28zf-1623-01358-1-001-29.jpg
+squads: [womens, development]
 ---
 
 # Tash Morrice wins Silver at U23 World Championships

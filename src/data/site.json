@@ -4,7 +4,7 @@
   "contactEmail": "dubc.contact@gmail.com",
   "currentSeason": "2026-27",
   "address": "Durham University Boat Club, Maiden Castle, Durham, DH1 3SE",
-  "joinFormEndpoint": "",
+  "joinFormEndpoint": "https://formsubmit.co/dubc.contact@gmail.com",
   "newsletterSignupUrl": "",
   "donateUrl": "https://www.dunelm.org.uk/donations/experience-durham",
   "fundraisingContact": "jonty.ridley@durham.ac.uk",

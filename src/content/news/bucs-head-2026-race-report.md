@@ -1,6 +1,7 @@
 ---
 title: "DUBC win the VL at BUCS Head 2026"
 date: 2026-03-02
+squads: [womens, mens, development]
 ---
 
 BUCS Head started on Saturday with the Open Ch4x winning bronze, a fantastic result showing the depth of the program. The W1V then put down a spectacular performance, winning silver in Women’s Ch8+, followed by the W2V winning Women’s Int8+. In Open Ch4-, the men did very well to win both gold and bronze. This was followed up by a strong silver in Open Ch4+. In Open Int4+, DUBC placed 5th, 9th, and 14th, narrowly missing out on medals, whilst the Open Int4x came 9th. The Open Lightweight Ch4- then won an amazing gold, finishing off division 1.

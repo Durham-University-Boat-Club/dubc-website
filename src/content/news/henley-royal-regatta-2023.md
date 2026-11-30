@@ -2,6 +2,7 @@
 title: "Henley Royal Regatta 2023"
 date: 2023-08-02
 image: /images/news/henley-royal-regatta-2023/3ac352ba-3292-4484-bf17-0221ec7f2ea2.jpeg
+squads: [womens, mens, development]
 ---
 
 DUBC had set their sights on Henley Royal Regatta for much of academic year. The prestigious regatta is the best chance for the squad to test themselves against the world's best and showcase their speed after a year of hard work and dedication to the club. The men’s squad had come off impressive results at MET and Durham regatta, and had entered 3 eights into the Temple as well as a Prince Albert four made up of our incredibly successful development squad. Having proven themselves throughout the year, the men’s first eight secured pre-qualification for the Temple where they were also seeded in the competition. The PA four, with their excellent back-to-back wins on the Saturday and Sunday at Durham regatta also joined the Temple ‘A’ crew in securing pre-qualification. This alone is an incredible achievement for the athletes involved, as qualifying for Henley is a target for rowers across the country and they had accomplished it in only their first year of rowing. That meant that Temple ‘B’ and ‘C’ had to race for their spots at qualifiers. After gutsy performances from the two eights, both boats secured qualification making history as the first time that DUBC has qualified three eights in the Temple. This is a massive achievement for the club and is testament to the depth of talent on offer in the squad.

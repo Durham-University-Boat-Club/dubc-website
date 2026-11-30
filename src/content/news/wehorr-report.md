@@ -2,6 +2,7 @@
 title: "WeHORR Report"
 date: 2025-04-06
 image: /images/news/wehorr-report/3427.jpg
+squads: [womens]
 ---
 
 At the start of March, the DUBC women’s squad travelled south to compete in the annual Women’s Head of the River Race. Held on Saturday 8th March, the event saw far more favourable conditions than the previous year. Facing a highly competitive field, the squad delivered a strong performance and came away with some very promising results:

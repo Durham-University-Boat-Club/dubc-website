@@ -1,6 +1,7 @@
 ---
 title: "Tyne New Years Head Race 2025"
 date: 2025-01-25
+squads: [womens, mens]
 ---
 
 Durham University Boat Club (DUBC) kicked off the year at Tyne New Year Head, delivering exciting and promising performances across multiple categories. Despite challenging conditions on the river, our crews rose to the occasion, showcasing their strength, resilience, and technical excellence to secure a highly successful day of racing.

@@ -1,0 +1,11 @@
+{
+  "intro": "Durham has been the UK's number one university for team sport since 2013, with £32 million invested in the Graham Sports Centre. Here's where DUBC trains.",
+  "items": [
+    { "name": "Robert Gillespie Boathouse", "image": "/images/facilities/robert-gillespie-boathouse.jpg", "text": "Our home on the River Wear, a ten-minute walk from the Bill Bryson Library. No other British Rowing High Performance Centre is closer to its university." },
+    { "name": "Tyne Boathouse", "image": "/images/facilities/tyne-boathouse.jpg", "text": "Half an hour from Durham, shared with Tyne United Rowing Club. It holds our eights and bigger boats, with a 15km rowable stretch into the centre of Newcastle." },
+    { "name": "The fleet", "image": "/images/facilities/fleet.jpg", "text": "Our flagship eights, the Rob Rafferty and Emma, are new Empacher and Filippi shells from 2025 and 2026, backed by new aluminium-rigged eights for both squads and a Filippi fleet of pairs and fours." },
+    { "name": "The Ergo Gallery", "image": "/images/facilities/ergo-gallery.png", "text": "25 Concept2 Model E rowing machines, 8 RP3s and four BikeErgs." },
+    { "name": "Performance Hub", "image": "/images/facilities/performance-hub.jpg", "text": "Opened in 2019, with dumbbells up to 50kg, 8 WattBikes and Olympic lifting platforms, running a rowing-specific strength programme from our S&C coach." },
+    { "name": "Sophie Hosking Rowing Tank", "image": "/images/facilities/tank.jpg", "text": "Named after our Olympic champion alumna, the tank lets athletes work on technique whatever the weather. It's at the heart of our development programme." }
+  ]
+}

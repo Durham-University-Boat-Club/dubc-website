@@ -1,6 +1,7 @@
 ---
 title: "DUBC at November GB trials 2022"
 date: 2022-11-09
+squads: [womens, mens]
 ---
 
 DUBC travelled down to Boston en force, boasting 18 athletes: 10 women, 6 men and 2 coxes. DUBC turned up to the trials process last year, wide-eyed at the professionalism of some of the athletes - the trials required the athletes to level up. This year DUBC returned with an assurance that they belonged at this grand stage, with results from the previous year and with a solid block of training in small boats under their belts.

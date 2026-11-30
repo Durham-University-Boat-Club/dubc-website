@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/facilities.json';
+import { u } from '../components/lib';
+---
+<Base title="Facilities" description="DUBC's boathouses, fleet, ergo gallery, gym and rowing tank.">
+  <div class="center"><h1>Facilities</h1><p class="lead">{data.intro}</p></div>
+  <div class="features">
+    {data.items.map((f, i) => (
+      <section class={`feature ${i % 2 ? 'flip' : ''}`}>
+        <img src={u(f.image)} alt={f.name} loading="lazy" />
+        <div><h2>{f.name}</h2><p class="muted">{f.text}</p></div>
+      </section>
+    ))}
+  </div>
+  <p class="center" style="margin-top:48px"><a class="pill" href={u('/join')}>Come and see for yourself</a></p>
+</Base>

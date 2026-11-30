@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { u, fmtDate } from '../components/lib';
-const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const all = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date);
+const featured = all.find((n) => n.data.featured) ?? all[0];
+const news = all.filter((n) => n !== featured).slice(0, 3);
 ---
 <Base bare>
   <section class="hero">
@@ -21,15 +23,24 @@ const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data
   <section class="block">
     <div class="wrap tiles">
       <a class="tile" style="background:var(--bg-alt)" href={u('/squads')}><h3>Squads & coaches</h3><p>Meet this season's athletes, coaches and committee.</p><span class="textlink">Meet the team</span></a>
-      <a class="tile" style="background:var(--bg-alt)" href={u('/results')}><h3>Results</h3><p>How our crews have finished, season by season.</p><span class="textlink">See results</span></a>
+      <a class="tile" style="background:var(--bg-alt)" href={u('/results')}><h3>Races</h3><p>Where we're racing next, and how our crews finished.</p><span class="textlink">Schedule and results</span></a>
       <a class="tile" style="background:var(--bg-alt)" href={u('/support')}><h3>Support DUBC</h3><p>Help fund new boats and training, or name a boat.</p><span class="textlink">Ways to give</span></a>
     </div>
   </section>
 
   <section class="block alt">
     <div class="wrap">
-      <h2 class="center">Latest news</h2>
-      <div class="grid" style="margin-top:40px">
+      <h2 class="center" style="margin-bottom:40px">Latest news</h2>
+      <a class="featured" href={u(`/news/${featured.id}`)}>
+        {featured.data.image && <img src={u(featured.data.image)} alt="" />}
+        <div>
+          <p class="meta" style="margin:0 0 8px">{fmtDate(featured.data.date)}</p>
+          <h2>{featured.data.title}</h2>
+          {featured.data.summary && <p class="muted">{featured.data.summary}</p>}
+          <span class="textlink">Read the story</span>
+        </div>
+      </a>
+      <div class="grid">
         {news.map((n) => (
           <a class="card" href={u(`/news/${n.id}`)}>
             {n.data.image && <img src={u(n.data.image)} alt="" loading="lazy" />}

@@ -2,6 +2,7 @@
 title: "U23 GB November Trials"
 date: 2024-11-22
 image: /images/news/u23-gb-november-trials/c.jpeg
+squads: [womens, mens]
 ---
 
 On the 9th and 10th of November, 12 DUBC athletes travelled down to Boston to compete in the U23 November Trials. On Saturday 9th, they faced a 2k erg test, setting many PB’s, including an impressive score of 6:04.9 by Alfie Dean for the men and 6:54.9 by Zoe McCutcheon for the women. These scores set the athletes in a good position to perform for the 5k time trial on the water the following morning.

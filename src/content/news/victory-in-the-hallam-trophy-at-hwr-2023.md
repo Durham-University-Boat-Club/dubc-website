@@ -1,6 +1,7 @@
 ---
 title: "Victory in the Haslam Trophy at HWR 2023"
 date: 2023-08-01
+squads: [womens]
 ---
 
 Coming off very strong performances at Met Regatta, the women’s squad stayed down south to compete in Henley Women’s Regatta. Eights racing was put to one side as the two boats split up into various small boats to compete in the regatta. DUBC entered 4 boats: three into champ events; a champ coxless four, quad and lightweight double, as well as an aspirational double. All boats would have to qualify to progress, so a good time trial was crucial. All boats put in strong performances and progressed to the side-by-side racing.

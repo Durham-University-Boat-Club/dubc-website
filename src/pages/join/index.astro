@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import { u } from '../../components/lib';
+const endpoint = site.joinFormEndpoint;
+const thanks = new URL(u('/join/thanks')!, Astro.site).href;
+const faqs = [
+  ['Do I need to have rowed before?', 'No. Our Development Squad is one of the best novice programmes in the UK, and many of our senior athletes learnt to row at Durham.'],
+  ['How much training is there?', 'Senior squads train most days around lectures. Novices start with fewer sessions and build up through Michaelmas term.'],
+  ['When does it start?', 'Preseason runs before Michaelmas term, and novice selection happens early in Michaelmas. Message us for this year\'s dates.'],
+  ['Can I cox?', 'Yes. Coxes are treated as high-performance athletes, with their own coaching and selection.'],
+  ['What if I don\'t have erg scores?', 'Leave them blank. Plenty of our athletes arrive without them.'],
+];
+---
+<Base title="Join DUBC" description="Prospective athletes: tell Durham University Boat Club about yourself.">
+  <div class="center">
+    <h1>Join DUBC</h1>
+    <p class="lead">Beginners, experienced rowers and coxes are all welcome. Tell us about yourself and a coach or club member will be in touch.</p>
+  </div>
+  <ol class="steps">
+    <li><strong>Fill in the form</strong><br /><span class="muted">It takes two minutes. Only your name and email are required.</span></li>
+    <li><strong>We'll reply</strong><br /><span class="muted">With dates for taster sessions, preseason or a visit.</span></li>
+    <li><strong>Come and try it</strong><br /><span class="muted">Meet the squad, the coaches and see the <a href={u('/facilities')}>facilities</a>.</span></li>
+  </ol>
+
+  <h2 class="center" style="font-size:1.8rem;margin-top:64px" id="form">Prospective athletes</h2>
+  {endpoint ? (
+    <form class="stack" action={endpoint} method="POST">
+      <input type="hidden" name="_subject" value="Prospective athlete: DUBC website" />
+      <input type="hidden" name="_next" value={thanks} />
+      <input type="hidden" name="_template" value="table" />
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+      <label>Full name<input name="Name" required autocomplete="name" /></label>
+      <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+      <div class="two">
+        <label>I'm starting at Durham in
+          <select name="Starting"><option>September 2027</option><option>September 2028</option><option>I'm already a Durham student</option><option>Not sure yet</option></select>
+        </label>
+        <label>College (if known)<input name="College" /></label>
+      </div>
+      <label>Experience
+        <select name="Experience"><option>Never rowed</option><option>Some rowing (school, club or college)</option><option>Experienced rower</option><option>Cox</option></select>
+      </label>
+      <label>Current school or club<input name="School or club" /></label>
+      <div class="two">
+        <label>Side or boat
+          <select name="Side"><option value="">Choose…</option><option>Stroke side</option><option>Bow side</option><option>Either side</option><option>Sculler</option><option>Cox</option><option>Not sure</option></select>
+        </label>
+        <label>Height (cm)<input name="Height (cm)" inputmode="numeric" /></label>
+      </div>
+      <div class="two">
+        <label>2k erg time<input name="2k erg" placeholder="e.g. 6:45.0" /></label>
+        <label>5k erg time<input name="5k erg" placeholder="e.g. 17:50.0" /></label>
+      </div>
+      <label>Best results or anything else you'd like us to know<textarea name="Message" rows="4"></textarea></label>
+      <button class="pill" type="submit">Send to DUBC</button>
+      <p class="muted" style="font-size:.8rem;margin:0">Your details go to the club inbox, {site.contactEmail}, and are only used to reply to you.</p>
+    </form>
+  ) : (
+    <p class="center"><a class="pill" href={`mailto:${site.contactEmail}?subject=Joining%20DUBC`}>Email us about joining</a></p>
+  )}
+
+  <div class="prose faq" style="margin-top:72px">
+    <h2 class="center" style="font-size:1.8rem">Questions</h2>
+    {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+  </div>
+</Base>

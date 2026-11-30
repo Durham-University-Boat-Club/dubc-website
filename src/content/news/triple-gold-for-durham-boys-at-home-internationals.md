@@ -2,6 +2,7 @@
 title: "Triple Gold for Durham boys at Home Internationals"
 date: 2023-08-06
 image: /images/news/triple-gold-for-durham-boys-at-home-internationals/35162845-c1cc-4c75-a2e5-b2dc34028c64.jpeg
+squads: [club]
 ---
 
 Four Durham rowers, Calum Betteley, Oliver Pearson, Dominic Newton and Levin Gräf were selected to represent England in the coxless 4 and the coxed 8 at the 2023 Home International Regatta. After a long rowing season with much success for these athletes, including an immense medal haul at both BUCS regatta and BUCS head, the opportunity to step on to the International scene presented itself and they rowed a stellar 1500 metre time trial, winning the selection regatta by 13 seconds to secure selection in emphatic style.

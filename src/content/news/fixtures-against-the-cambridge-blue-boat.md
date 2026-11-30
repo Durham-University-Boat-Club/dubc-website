@@ -2,6 +2,7 @@
 title: "Fixtures against the Cambridge Blue Boat"
 date: 2023-02-10
 image: /images/news/fixtures-against-the-cambridge-blue-boat/img-20230209-wa0005.jpg
+squads: [womens, mens]
 ---
 
 On the weekend of the 28th of January, both men’s and women’s First VIII’s travelled down to Ely for some side by side competition with Cambridge University Boat Club as they prepare for the upcoming Boat Race. The opportunity was a great honour for both squads as never before has DUBC been invited down to partake in the Boat Race fixtures, a testament to the athletes’ recent successes at head races and regattas. It was enormously valuable not only in terms of racing experience but also in establishing personal networks between athletes and coaches. As a result, we hope that this marks the beginning of a regular event in the DUBC annual calendar, perhaps even spilling out onto the tideway in future years.

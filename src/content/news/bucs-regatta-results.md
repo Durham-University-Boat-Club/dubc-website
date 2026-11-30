@@ -1,6 +1,7 @@
 ---
 title: "BUCS Regatta Results"
 date: 2022-05-03
+squads: [womens, mens, development]
 ---
 
 We’ve had a fantastic three days at BUCS Regatta this year, making huge steps on from last years results.

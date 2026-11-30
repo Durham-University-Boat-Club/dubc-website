@@ -1,6 +1,7 @@
 ---
 title: "BUCS Head 2022"
 date: 2022-02-27
+squads: [womens, mens]
 ---
 
 We had a fantastic weekend, coming away with the Women’s VL and finishing 18 points shy of the overall VL.

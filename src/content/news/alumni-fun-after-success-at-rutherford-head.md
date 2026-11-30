@@ -2,6 +2,7 @@
 title: "Alumni Fun After Success at Rutherford Head"
 date: 2023-01-25
 image: /images/news/alumni-fun-after-success-at-rutherford-head/193609.jpg
+squads: [womens, mens, alumni]
 ---
 
 This weekend our athletes took on one of the biggest races in the North of England; Rutherford Head. The club came away with some promising results as we approach the conclusion of Michaelmas term and begin our post-season training camp.

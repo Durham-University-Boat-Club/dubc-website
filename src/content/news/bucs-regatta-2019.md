@@ -1,6 +1,7 @@
 ---
 title: "BUCS REGATTA 2019"
 date: 2019-05-08
+squads: [womens, mens, development]
 ---
 
 A brilliant weekend for DUBC in Nottingham saw a great medal haul, demonstrating the benefit of the hard work of all the athletes and coaches in the club.

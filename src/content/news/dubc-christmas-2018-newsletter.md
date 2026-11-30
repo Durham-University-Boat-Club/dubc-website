@@ -1,6 +1,7 @@
 ---
 title: "DUBC CHRISTMAS 2018 NEWSLETTER"
 date: 2018-12-20
+squads: [womens, mens, development]
 ---
 
 Following a triumphant regatta season, the club also had a very successful summer with four senior squad athletes racing at the U23 World Championships in Poznan, our lightweight quad winning a medal at the European University Games in Portugal, and the annual Durham University Sculling Camps drawing attendees from across the country an internationally.

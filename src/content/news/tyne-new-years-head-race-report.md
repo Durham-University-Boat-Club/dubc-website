@@ -1,6 +1,7 @@
 ---
 title: "Tyne New Year’s Head Race Report"
 date: 2024-02-05
+squads: [womens, mens, development]
 ---
 
 DUBC kicked off 2024 by competing in full force at the Tyne New Year’s Head, an event joint-hosted by Tyne United boat club and ourselves. Despite concerns earlier in the week that inclement weather might curtail the racing, the squad arrived at the course eager to start the year on a high and set the new standard of DUBC racing for 2024. Though the weather wasn’t as bad as had been forecasted, the Tyne produced its usual tricky conditions with cold temperatures and a strong cross wind that picked up throughout the day and made for “interesting” racing.

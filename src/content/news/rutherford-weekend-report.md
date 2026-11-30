@@ -1,6 +1,7 @@
 ---
 title: "Rutherford weekend report"
 date: 2023-12-06
+squads: [womens, mens]
 ---
 
 After a term of race cancellations due to weather conditions, this past weekend saw DUBC kick of their season racing at Rutherford Head, as well as hosting a fixture against Molesey and Edinburgh on the Tyne.

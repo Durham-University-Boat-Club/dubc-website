@@ -1,6 +1,7 @@
 ---
 title: "RUTHERFORD HEAD 2019 PRESIDENT’S REPORT"
 date: 2019-12-09
+squads: [womens, mens, development]
 ---
 
 Last weekend saw 43 DUBC athletes race down the Tyne course at Rutherford Head. Despite grey skies and stiff winds, each crew delivered a professional and positive performance.

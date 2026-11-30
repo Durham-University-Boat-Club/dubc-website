@@ -2,6 +2,7 @@
 title: "Henley Royal Regatta 2024"
 date: 2024-08-09
 image: /images/news/henley-royal-regatta-2024/wmoens-2v.jpeg
+squads: [womens, mens]
 ---
 
 Henley Royal Regatta is always targeted by DUBC being the final and most prestigious event of the season. The Women’s squad boasting an impressive season including winning the Women’s Victor Ludorum at both BUCS head and BUCS regatta entering two eights into the Island Challenge Cup. The Men’s squad also had an outstanding year a couple of highlights being the first 8 winning Gold and Bronze and BUCS head and BUCS regatta respectively. The men entered two eights into the Temple Challenge Cup.

@@ -1,6 +1,7 @@
 ---
 title: "HEAD OF THE RIVER RACE 2019"
 date: 2019-03-31
+squads: [womens, mens, development]
 ---
 
 March 31st saw our Men’s Squad and the Development Squad men race at HoRR on the tideway.

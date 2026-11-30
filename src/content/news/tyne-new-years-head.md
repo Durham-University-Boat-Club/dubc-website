@@ -1,6 +1,7 @@
 ---
 title: "Tyne New Year's Head"
 date: 2022-01-22
+squads: [womens, mens]
 ---
 
 Awesome day of racing today at New Year’s Head!

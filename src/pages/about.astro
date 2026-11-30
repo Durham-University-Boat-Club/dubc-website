@@ -21,6 +21,7 @@ const events = [
   <div class="prose" style="margin-top:64px">
     <h2>Facilities</h2>
     <p class="muted">Boathouses on the River Wear and the River Tyne, an ergo gallery with 25 Concept2 and 8 RP3 machines, a performance gym at Maiden Castle and the Sophie Hosking Rowing Tank.</p>
+    <p><a class="textlink" href={u('/facilities')}>Tour the facilities</a></p>
     <h2 id="events" style="margin-top:48px">Events</h2>
     <div class="faq">{events.map(([n, w, t]) => <details><summary>{n} <span class="muted" style="font-weight:400">· {w}</span></summary><p>{t}</p></details>)}</div>
     <p style="margin-top:48px"><a class="textlink" href={u('/about/history')}>Read the club history</a></p>

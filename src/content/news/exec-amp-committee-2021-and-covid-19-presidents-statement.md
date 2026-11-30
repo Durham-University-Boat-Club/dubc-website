@@ -1,6 +1,7 @@
 ---
 title: "EXEC & COMMITTEE 20/21 AND COVID-19 - PRESIDENT'S STATEMENT"
 date: 2020-04-10
+squads: [club]
 ---
 
 First of all, I would like to welcome all the newly elected exec and committe, I am looking forward to seeing what we can achieve together next year. As well as this I would like to say thank you to all the outgoing exec, it is a shame that the season was cut short.

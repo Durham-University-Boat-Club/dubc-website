@@ -2,6 +2,7 @@
 title: "BUCS Head 2025 report"
 date: 2025-02-26
 image: /images/news/bucs-head-2025-report/6566.jpg
+squads: [womens, mens, development]
 ---
 
 On 22nd February, DUBC competed at BUCS Head, which was held on our home stretch of water, the River Tyne. University crews travel from across the entire country to row on this 5,000m course and compete in one of the most important and prestigious events of the university rowing calendar. DUBC continued to thrive this year, delivering strong performances across a wide variety of boat classes, from Championship eights to Intermediate coxless fours. BUCS head is a great opportunity for rowers from the boat club to score as many BUCS points as possible, ahead of the BUCS regatta in the summer.

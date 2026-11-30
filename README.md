@@ -15,9 +15,17 @@ The DUBC website, built with [Astro](https://astro.build) and hosted free on Git
 2. In **Club settings**, change **Current season** to the new year.
 3. Earlier seasons stay on the site and can be browsed from the Squads page.
 
-### Adding results
+### Races: schedule and results
 
-In **Race results**, add one entry per event, then add a row per crew. Link it to the race report by putting the news post's file name in **Race report**.
+In **Race results**, add each race at the start of the season with its dates and no crews. It appears under **Coming up** on the Races page. After the race, open it again and add a row per crew with the result. The site moves it into Results automatically. Link it to the race report by putting the news post's file name in **Race report**.
+
+### News
+
+Tick **Headline story** on the one post you want shown big on the home and news pages, and choose the **Squads** it's about so the News filters work.
+
+### Join form
+
+Enquiries from the Join page are emailed to the club inbox through FormSubmit (formsubmit.co). The first enquiry triggers a one-off activation email to the inbox, which must be confirmed.
 
 ## Developer notes
 

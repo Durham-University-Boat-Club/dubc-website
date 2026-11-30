@@ -1,6 +1,7 @@
 ---
 title: "November Trials and 2k Testing Summary"
 date: 2021-11-17
+squads: [womens, mens]
 ---
 
 DUBC had an awesome showing at GB trials this year, with 12 athletes going down to Boston and 8 PBs on the 2k on the Saturday. Particular credit to our Women's Captain Tash who was the 4th fastest U23 and pound-for-pound likely one of the fastest.

@@ -2,6 +2,7 @@
 title: "11 Athletes at GB Final Trials"
 date: 2023-05-05
 image: /images/news/11-athletes-at-gb-final-trials/6483441--281-29.jpg
+squads: [womens, mens]
 ---
 
 DUBC had 11 athletes attending the Final GB Senior/U23 April Trials. This is a record number. It has been decades since Durham has managed to produce that many athletes with such a high level of calibre that won them their invite to the Final April Trials.

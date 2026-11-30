@@ -1,6 +1,7 @@
 ---
 title: "WEHORR Results"
 date: 2022-03-12
+squads: [womens, development]
 ---
 
 Really strong results today at WEHORR! It’s been a long 4 years waiting to race at the head, really pleased we’ve been able to get out.

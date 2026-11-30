@@ -1,6 +1,7 @@
 ---
 title: "Boat Race of the North 2022"
 date: 2022-05-08
+squads: [womens, mens]
 ---
 
 We made another huge step at the Boat Race of the North today!

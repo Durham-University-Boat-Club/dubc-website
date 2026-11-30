@@ -1,6 +1,7 @@
 ---
 title: "A Summary of DUBC Athletes' International Summer"
 date: 2023-09-18
+squads: [womens, mens]
 ---
 
 As the club completed its second week of preseason, the members of the squad delighted in being able to watch the alumni racing at the World Championship and welcome esteemed boatclub alumnus, Sophie Hosking MBE (above), to be inducted into Team Durham’s Hall of Fame. It is inspiring to watch those that have trodden the same paths as you, go on to such success. It allowed everyone in the club the opportunity to reflect on the incredible achievements of DUBC athletes past and present throughout the international summer and inspires us to press on harder into the new season.

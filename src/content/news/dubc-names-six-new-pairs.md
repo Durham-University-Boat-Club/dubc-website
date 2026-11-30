@@ -1,6 +1,7 @@
 ---
 title: "The Boat Club Names Six New Pairs"
 date: 2021-08-21
+squads: [club]
 ---
 
 We are delighted to have named six new boats, purchased after an incredibly generous donation from alumnus, and 1997 DUBC President, Ben Thorpe. The boats were named at a ceremony on the Saturday of Henley Royal Regatta. All six boats are new Filippi pairs which will help DUBC athletes succeed at GB Trials, aiming to get as many people selected as possible and win medals for the GB Team.

@@ -2,6 +2,7 @@
 title: "Rutherford weekend report"
 date: 2024-12-03
 image: /images/news/rutherford-weekend-report-1/6079.jpg
+squads: [womens, mens]
 ---
 
 On Saturday 30th November, DUBC competed at the Rutherford Head. This was an opportunity for new members of the squad to compete against other formidable University clubs for the first time and lay down the gauntlet for the forthcoming season. Due to a high level of illness and injury, the women were forced to withdraw leaving the pressure on the men to perform.

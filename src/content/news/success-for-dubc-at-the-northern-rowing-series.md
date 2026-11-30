@@ -1,6 +1,7 @@
 ---
 title: "Success for DUBC at the Northern Rowing Series"
 date: 2022-11-28
+squads: [womens, mens]
 ---
 
 This weekend saw DUBC take part in a series of private fixtures with our neighbours Newcastle, Tyne and also Edinburgh, who made the journey down to partake in some great racing. The fixtures consisted of a 4km Time Trial rate capped at 26spm and two 1k pieces which were done at free rate. DUBC took the time trial by storm, which ran from the A1 bridge, past the infamous Scrapyard corner, up Blaydon Strait to finish at Newburn bridge. Our athletes dominated the race, putting to use all the grim winter miles that have been gained so far.

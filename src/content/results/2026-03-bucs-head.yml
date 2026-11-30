@@ -1,0 +1,25 @@
+event: BUCS Head
+date: 2026-02-28
+endDate: 2026-03-01
+season: "2025-26"
+location: River Tyne, Newcastle
+report: bucs-head-2026-race-report
+entries:
+  - { crew: "Overall Victor Ludorum", result: Winners }
+  - { crew: "Men's Victor Ludorum", result: Winners }
+  - { crew: "Women's Victor Ludorum", result: "2nd" }
+  - { crew: "Open 8+", category: Championship, result: Gold }
+  - { crew: "Open 4-", category: Championship, result: Gold }
+  - { crew: "Women's 4+", category: Championship, result: Gold }
+  - { crew: "Women's 4-", category: Championship, result: Gold }
+  - { crew: "Open lightweight 4-", category: Championship, result: Gold }
+  - { crew: "Women's 8+", category: Championship, result: Silver }
+  - { crew: "Women's 8+", category: Intermediate, result: Silver }
+  - { crew: "Open 4+", category: Championship, result: Silver }
+  - { crew: "Open 2-", category: Championship, result: Silver }
+  - { crew: "Women's 2-", category: Championship, result: Silver }
+  - { crew: "Open 8+", category: Intermediate, result: Bronze }
+  - { crew: "Open 4x", category: Championship, result: Bronze }
+  - { crew: "Women's 2x", category: Championship, result: Bronze }
+  - { crew: "Open 2x", category: Championship, result: Bronze }
+  - { crew: "Open 4- (second crew)", category: Championship, result: Bronze }

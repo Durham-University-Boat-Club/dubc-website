@@ -1,6 +1,7 @@
 ---
 title: "DUBC returns to Durham Regatta"
 date: 2023-06-23
+squads: [womens, mens, development]
 ---
 
 Whilst DUBC’s women were training hard in the south preparing for Henley Women’s Regatta, the men took on the 189th rendition of Durham Regatta on the 10-11th of June, affectionately known as the “Henley of the North”. On Saturday our development squad represented the club brilliantly with entries into the quad, coxed four and singles events. A fast start for the quad meant they rattled a more experienced Sheffield University crew, however a couple of unfortunate encounters with the bank meant the result ultimately went Sheffield’s way. The coxed four also took on a more experienced crew in their first round of the intermediate category but raced well for a three-length victory over York University. They would go on to face Collingwood College and Sheffield University, beating both by two lengths in order to reach the final. In a close fought battle with Berwick ARC they emerged victorious, taking home the Durham City Plate and kick starting a winning weekend for DUBC.

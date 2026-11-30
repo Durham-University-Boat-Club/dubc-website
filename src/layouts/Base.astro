@@ -5,7 +5,7 @@ interface Props { title?: string; description?: string; bare?: boolean; }
 const { title, description = 'Durham University Boat Club: high performance student rowing since 1877.', bare = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.replace(base, '') || '/';
-const links = [['/about', 'About'], ['/squads', 'Squads'], ['/results', 'Results'], ['/news', 'News'], ['/support', 'Support']];
+const links = [['/about', 'About'], ['/squads', 'Squads'], ['/results', 'Races'], ['/news', 'News'], ['/support', 'Support']];
 const u = (p: string) => base + p;
 ---
 <!doctype html>

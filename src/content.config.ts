@@ -9,6 +9,8 @@ const news = defineCollection({
     image: z.string().optional(),
     summary: z.string().optional(),
     newsletter: z.boolean().optional(),
+    featured: z.boolean().optional(), // shown as the headline story on the home and news pages
+    squads: z.array(z.enum(['mens', 'womens', 'development', 'coxes', 'alumni', 'club'])).default([]),
   }),
 });
 
@@ -24,10 +26,15 @@ const people = defineCollection({
     photo: z.string().optional(),
     email: z.string().optional(),
     years: z.string().optional(), // e.g. "2023-present" or "Head Coach since 2024"
+    year: z.string().optional(), // year of study, e.g. "2nd year"
+    college: z.string().optional(),
+    course: z.string().optional(),
+    seat: z.string().optional(), // e.g. "Stroke side", "Bow side", "Sculler", "Cox"
+    previousClub: z.string().optional(),
   }),
 });
 
-// One file per event. Each file lists the club's crews and how they finished.
+// One file per event. Add upcoming races with no crews yet; fill in the crews and results afterwards.
 const results = defineCollection({
   loader: glob({ pattern: '**/*.{yml,yaml}', base: './src/content/results' }),
   schema: z.object({
@@ -35,6 +42,8 @@ const results = defineCollection({
     date: z.coerce.date(),
     season: z.string(),
     location: z.string().optional(),
+    endDate: z.coerce.date().optional(),
+    link: z.string().optional(), // event website
     report: z.string().optional(), // slug of a news post
     entries: z.array(z.object({
       crew: z.string(),
@@ -42,7 +51,7 @@ const results = defineCollection({
       result: z.string(),
       time: z.string().optional(),
       notes: z.string().optional(),
-    })),
+    })).default([]),
   }),
 });
 

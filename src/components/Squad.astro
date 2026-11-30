@@ -5,16 +5,19 @@ interface Props { season: string; }
 const { season } = Astro.props;
 const all = await getCollection('people');
 const seasons = [...new Set(all.map((p) => p.data.season))].sort().reverse();
-const people = all.filter((p) => p.data.season === season).sort((a, b) => a.data.order - b.data.order);
+const people = all.filter((p) => p.data.season === season).sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name));
 const groups: [string, string][] = [
-  ['coaches', 'Coaching team'],
-  ['committee', 'Exec and committee'],
   ['mens-squad', "Men's squad"],
   ['womens-squad', "Women's squad"],
   ['development-squad', 'Development squad'],
   ['coxes', 'Coxes'],
+  ['coaches', 'Coaches'],
+  ['committee', 'Exec and committee'],
 ];
+const present = groups.filter(([k]) => people.some((p) => p.data.group === k));
 const rendered = await Promise.all(people.map(async (p) => ({ p, Content: (await render(p)).Content })));
+const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const sub = (d: any) => [d.year, d.college, d.seat].filter(Boolean).join(' · ');
 ---
 <div class="center"><h1>Squads & coaches</h1><p class="lead">{seasonLabel(season)} season</p></div>
 {seasons.length > 1 && (
@@ -22,23 +25,48 @@ const rendered = await Promise.all(people.map(async (p) => ({ p, Content: (await
     {seasons.map((s, i) => <a href={u(i === 0 ? '/squads' : `/squads/${s}`)} aria-current={s === season ? 'page' : undefined}>{seasonLabel(s)}</a>)}
   </nav>
 )}
-{groups.map(([key, label]) => {
-  const g = rendered.filter((r) => r.p.data.group === key);
-  return g.length > 0 && (
-    <section style="margin-bottom:72px">
-      <h2 class="center" style="font-size:1.8rem;margin-bottom:32px">{label}</h2>
-      <div class="grid">
-        {g.map(({ p, Content }) => (
-          <article class="person">
-            {p.data.photo ? <img src={u(p.data.photo)} alt={p.data.name} loading="lazy" /> : <div class="initials">{p.data.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</div>}
-            <div>
-              <h3>{p.data.name}</h3>
-              <div class="meta">{p.data.role}{p.data.years && ` · ${p.data.years}`}</div>
-              <details><summary>Read more</summary><Content />{p.data.email && <p><a href={`mailto:${p.data.email}`}>{p.data.email}</a></p>}</details>
+{present.length > 1 && (
+  <nav class="tabs" aria-label="Section">{present.map(([k, l]) => <a href={`#${k}`}>{l}</a>)}</nav>
+)}
+{present.map(([key, label]) => (
+  <section id={key} style="margin:24px 0 80px;scroll-margin-top:72px">
+    <h2 class="center" style="font-size:1.8rem;margin-bottom:32px">{label}</h2>
+    <div class="roster">
+      {rendered.filter((r) => r.p.data.group === key).map(({ p, Content }) => (
+        <>
+          <button class="athlete" type="button" data-open={`bio-${p.id}`}>
+            {p.data.photo ? <img src={u(p.data.photo)} alt="" loading="lazy" /> : <div class="initials">{initials(p.data.name)}</div>}
+            <h3>{p.data.name}</h3>
+            <div class="meta">{p.data.role || sub(p.data)}</div>
+            {p.data.role && sub(p.data) && <div class="meta">{sub(p.data)}</div>}
+          </button>
+          <dialog class="bio" id={`bio-${p.id}`} aria-label={p.data.name}>
+            <div class="inner">
+              <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+              <div class="head">
+                {p.data.photo ? <img src={u(p.data.photo)} alt="" /> : <div class="initials">{initials(p.data.name)}</div>}
+                <div><h2 style="font-size:1.5rem;margin:0">{p.data.name}</h2><div class="muted">{p.data.role}</div></div>
+              </div>
+              <dl>
+                {p.data.year && <><dt>Year</dt><dd>{p.data.year}</dd></>}
+                {p.data.college && <><dt>College</dt><dd>{p.data.college}</dd></>}
+                {p.data.course && <><dt>Course</dt><dd>{p.data.course}</dd></>}
+                {p.data.seat && <><dt>Seat</dt><dd>{p.data.seat}</dd></>}
+                {p.data.previousClub && <><dt>Previous club</dt><dd>{p.data.previousClub}</dd></>}
+                {p.data.years && <><dt>At DUBC</dt><dd>{p.data.years}</dd></>}
+                {p.data.email && <><dt>Email</dt><dd><a href={`mailto:${p.data.email}`}>{p.data.email}</a></dd></>}
+              </dl>
+              <div class="muted" style="font-size:.95rem"><Content /></div>
             </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-})}
+          </dialog>
+        </>
+      ))}
+    </div>
+  </section>
+))}
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((b) =>
+    b.addEventListener('click', () => (document.getElementById(b.dataset.open!) as HTMLDialogElement).showModal()));
+  document.querySelectorAll<HTMLDialogElement>('dialog.bio').forEach((d) =>
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
+</script>

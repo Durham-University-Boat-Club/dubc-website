@@ -2,6 +2,7 @@
 title: "Andrew Mettrick - World Champion"
 date: 2023-08-09
 image: /images/news/andrew-mettrick-world-champion/1ef719e3-c196-4027-8c1a-792e0ee97410.jpeg
+squads: [womens, mens]
 ---
 
 A report of the week, written by athlete Izzy Sellers.

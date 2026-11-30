@@ -1,6 +1,7 @@
 ---
 title: "Henley Round up 2022"
 date: 2022-07-28
+squads: [womens, mens, development]
 ---
 
 A truly stellar performance by the whole of DUBC was displayed this year at Women's Henley and Henley Royal Regatta. Read on for the highlights of the highs and lows Durham University Boat Club faced during their time down south, and the stamp they have claimed on the university rowing scene this year.

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 import { u, fmtDate } from '../../components/lib';
+import { squadLabels } from '../../components/tags';
 export async function getStaticPaths() {
   return (await getCollection('news')).map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
@@ -12,7 +13,7 @@ const { Content } = await render(post);
   <article class="prose">
     <p><a href={u('/news')}>← All news</a></p>
     <h1>{post.data.title}</h1>
-    <p class="meta">{fmtDate(post.data.date)}</p>
+    <p class="meta">{fmtDate(post.data.date)} {post.data.squads.map((s) => <span class="tag">{squadLabels[s]}</span>)}</p>
     <Content />
   </article>
 </Base>
