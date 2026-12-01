@@ -1,0 +1,113 @@
+---
+import { getCollection, render } from 'astro:content';
+import PageHero from '../../components/PageHero.astro';
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import data from '../../data/alumni.json';
+import lost from '../../data/lost-alumni.json';
+import { u, fmtDate, alumniFormLink } from '../../components/lib';
+
+const stories = await Promise.all(
+  (await getCollection('alumni'))
+    .sort((a, b) => a.data.order - b.data.order || a.data.name.localeCompare(b.data.name))
+    .map(async (s) => ({ s, Content: (await render(s)).Content })),
+);
+const news = (await getCollection('news'))
+  .filter((n) => n.data.squads.includes('alumni'))
+  .sort((a, b) => +b.data.date - +a.data.date)
+  .slice(0, 3);
+const join = alumniFormLink(site, { about: 'Myself' });
+const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const sub = (d: any) => [d.years, d.college].filter(Boolean).join(' · ');
+const lostCount = lost.people.length;
+---
+<Base title="Alumni" description="Reconnect with Durham University Boat Club: join the alumni network, see the archive and help us find lost alumni.">
+  <PageHero slot="hero" title="Alumni" subtitle="Once DUBC, always DUBC" page="alumni" />
+  <p class="lead intro">{data.intro}</p>
+  <div class="actions" style="justify-content:center"><a class="pill" href={join}>Join the alumni network</a></div>
+
+  <div class="tiles" style="margin:56px 0 0">
+    {data.benefits.map((b) => <div class="tile" style="background:var(--bg-alt)"><h3>{b.title}</h3><p style="margin:0">{b.text}</p></div>)}
+  </div>
+
+  <section class="lost-callout">
+    <div>
+      <h2>Help us find the 1960s and 70s crews</h2>
+      <p class="muted">We've lost touch with {lostCount > 1 ? `${lostCount} alumni` : 'some of our alumni'}. If you rowed with any of them, or you're on the list yourself, let us know.</p>
+    </div>
+    <a class="pill outline" href={u('/alumni/lost')}>See the lost alumni list</a>
+  </section>
+
+  <section class="alumni-section">
+    <h2 class="center">From the archive</h2>
+    <p class="center muted">Nearly 150 years of Durham rowing. <a href={u('/about/history')}>Read the full club history</a>.</p>
+    <div class="archive">
+      {data.archive.map((a) => (
+        <figure>
+          <img src={u(a.image)} alt={a.caption} loading="lazy" />
+          <figcaption><span class="tag">{a.decade}</span> {a.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="center muted" style="margin-top:24px">Have old photos, programmes or crew lists? <a href={`mailto:${site.contactEmail}?subject=${encodeURIComponent('Photos for the DUBC archive')}`}>Send them to us</a> and we'll add them here.</p>
+  </section>
+
+  {stories.length > 0 && (
+    <section class="alumni-section">
+      <h2 class="center">Where are they now</h2>
+      <p class="center muted">Memories from DUBC alumni. <a href={`mailto:${site.contactEmail}?subject=${encodeURIComponent('My DUBC story')}`}>Share yours</a>.</p>
+      <div class="stories">
+        {stories.map(({ s, Content }) => (
+          <article class="story">
+            <div class="who">
+              {s.data.photo ? <img src={u(s.data.photo)} alt="" loading="lazy" /> : <div class="initials">{initials(s.data.name)}</div>}
+              <div>
+                <h3>{s.data.name}</h3>
+                {sub(s.data) && <div class="meta">{sub(s.data)}</div>}
+              </div>
+            </div>
+            {s.data.crews && <p class="meta"><strong>Crews:</strong> {s.data.crews}</p>}
+            {s.data.now && <p class="meta"><strong>Now:</strong> {s.data.now}</p>}
+            <div class="quote"><Content /></div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="alumni-section prose">
+    <h2 class="center">Alumni events</h2>
+    <div class="faq">
+      {data.events.map((e) => (
+        <details>
+          <summary>{e.name} <span class="muted" style="font-weight:400">· {e.when}</span></summary>
+          <p>{e.text} {e.link && <a href={e.link}>Details</a>}</p>
+        </details>
+      ))}
+    </div>
+    <p class="muted" style="margin-top:16px">Join the alumni network to get invitations by email.</p>
+  </section>
+
+  {news.length > 0 && (
+    <section class="alumni-section">
+      <h2 class="center">Alumni news</h2>
+      <ul class="lost-list prose" style="margin:24px auto 0">
+        {news.map((n) => (
+          <li><a href={u(`/news/${n.id}`)}><strong>{n.data.title}</strong></a><span class="meta">{fmtDate(n.data.date)}</span></li>
+        ))}
+      </ul>
+      <p class="center" style="margin-top:16px"><a class="textlink" href={u('/news')}>All news</a></p>
+    </section>
+  )}
+
+  <section class="alumni-section center">
+    <h2>Stay involved</h2>
+    <div class="tiles" style="margin-top:24px;text-align:left">
+      <div class="tile" style="background:var(--bg-alt)"><h3>The 1877 Club</h3><p>The official alumni club of DUBC, bringing alumni together for socials and alumni crews.</p><a class="textlink" href="http://www.1877.co.uk/">Visit the 1877 Club</a></div>
+      <div class="tile" style="background:var(--bg-alt)"><h3>Support the squad</h3><p>Help today's athletes with a donation, or name a new boat.</p><a class="textlink" href={u('/support')}>Ways to give</a></div>
+      <div class="tile" style="background:var(--bg-alt)"><h3>Finn Abberton</h3><p>We remember Finn, a much-loved member of our alumni community.</p><a class="textlink" href={u('/alumni/finn-abberton')}>Read and share memories</a></div>
+    </div>
+    <div class="actions" style="justify-content:center;margin-top:48px"><a class="pill" href={join}>Join the alumni network</a></div>
+    <p class="muted" style="margin-top:16px">We only use your details to keep in touch about DUBC. To be removed, email <a href={`mailto:${site.contactEmail}?subject=${encodeURIComponent('Remove me from the DUBC alumni list')}`}>{site.contactEmail}</a>.</p>
+  </section>
+</Base>

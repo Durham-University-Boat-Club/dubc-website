@@ -8,6 +8,9 @@
   "address": "Durham University Boat Club, Maiden Castle, Durham, DH1 3SE",
   "joinFormEndpoint": "https://formsubmit.co/dubc.contact@gmail.com",
   "newsletterSignupUrl": "",
+  "alumniFormUrl": "",
+  "alumniFormNameField": "",
+  "alumniFormAboutField": "",
   "donateUrl": "https://www.dunelm.org.uk/donations/experience-durham",
   "fundraisingContact": "jonty.ridley@durham.ac.uk",
   "social": {

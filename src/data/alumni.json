@@ -1,0 +1,21 @@
+{
+  "intro": "Once DUBC, always DUBC. Whether you rowed in the 1960s or last season, we'd love to hear from you, keep you up to date and see you on the bank.",
+  "benefits": [
+    { "title": "The monthly newsletter", "text": "Results, race reports and news from the boathouse, straight to your inbox." },
+    { "title": "Invitations", "text": "Alumni dinners, reunions, boat namings and race days at Durham and Henley." },
+    { "title": "Find your crew", "text": "We'll help you get back in touch with the people you rowed with." }
+  ],
+  "events": [
+    { "name": "Alumni dinner", "when": "Spring, London", "text": "Our annual dinner, held around the Head of the River races on the Tideway.", "link": "" },
+    { "name": "Durham Regatta", "when": "June, Durham", "text": "Come back to the Wear, watch the current squads race and catch up on the bank.", "link": "" },
+    { "name": "Henley Royal Regatta", "when": "July, Henley-on-Thames", "text": "Find us at the regatta to support DUBC crews. The 1877 Club also aims to enter alumni crews.", "link": "" }
+  ],
+  "archive": [
+    { "decade": "1940s", "image": "/images/pages/history/1948.jpg", "caption": "1948: DUBC race at Henley Royal Regatta for the first time." },
+    { "decade": "1960s", "image": "/images/pages/history/eric-halladay.jpg", "caption": "1964: Eric Halladay arrives as Master of Grey College and coaches DUBC for over 30 years." },
+    { "decade": "1970s", "image": "/images/pages/history/visitors-challenge-cup.jpg", "caption": "1978: DUBC's first Henley win, the Visitors' Challenge Cup." },
+    { "decade": "2000s", "image": "/images/pages/history/10years.jpg", "caption": "2004: DUBC win BUSA and begin a ten-year hold on the Victor Ludorum." },
+    { "decade": "2000s", "image": "/images/pages/history/henley2005.jpg", "caption": "2005: The coxed four win the Student Coxed Fours at Henley." },
+    { "decade": "2000s", "image": "/images/pages/history/2009.jpg", "caption": "2009: A Durham and Oxford Brookes composite win the Prince of Wales Challenge Cup at Henley." }
+  ]
+}
