@@ -2,7 +2,7 @@
 import PageHero from '../components/PageHero.astro';
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
-import { u } from '../components/lib';
+import { u, alumniFormLink } from '../components/lib';
 ---
 <Base title="Support DUBC" description="How to donate to Durham University Boat Club, and stay in touch as an alumnus.">
   <PageHero slot="hero" title="Support DUBC" page="support" />
@@ -26,8 +26,7 @@ import { u } from '../components/lib';
 
   <div id="alumni" class="prose center" style="margin-top:96px">
     <h2>Alumni</h2>
-    <p class="lead">Once DUBC, always DUBC. Get our monthly newsletter with results, news and events.</p>
-    <a class="pill outline" href={site.newsletterSignupUrl || `mailto:${site.contactEmail}?subject=Add%20me%20to%20the%20DUBC%20newsletter`}>Get the newsletter</a>
-    <p style="margin-top:32px" class="muted">The <a href="http://www.1877.co.uk/">1877 Club</a> is our official alumni club. We also remember <a href={u('/alumni/finn-abberton')}>Finn Abberton</a>.</p>
+    <p class="lead">Once DUBC, always DUBC. Join the alumni network for the monthly newsletter, invitations and news from the boathouse.</p>
+    <div class="actions" style="justify-content:center"><a class="pill" href={alumniFormLink(site, { about: 'Myself' })}>Join the alumni network</a><a class="textlink" href={u('/alumni')}>Visit the alumni pages</a></div>
   </div>
 </Base>

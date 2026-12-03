@@ -62,4 +62,18 @@ const pages = defineCollection({
   schema: z.object({ title: z.string(), path: z.string(), banner: z.string().optional() }),
 });
 
-export const collections = { news, people, results, pages };
+// Alumni stories for "Where are they now" on the Alumni page. The story goes in the body.
+const alumni = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/alumni' }),
+  schema: z.object({
+    name: z.string(),
+    years: z.string().optional(), // e.g. "1968-1971"
+    college: z.string().optional(),
+    crews: z.string().optional(),
+    now: z.string().optional(), // what they do now
+    photo: z.string().optional(),
+    order: z.number().default(99),
+  }),
+});
+
+export const collections = { news, people, results, pages, alumni };

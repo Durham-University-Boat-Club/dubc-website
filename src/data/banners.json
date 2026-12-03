@@ -43,5 +43,10 @@
     "image": "/images/banners/contact.jpg",
     "alt": "Durham Castle gatehouse",
     "focus": "center"
+  },
+  "alumni": {
+    "image": "/images/banners/alumni.jpg",
+    "alt": "DUBC alumni and students at the alumni dinner",
+    "focus": "center"
   }
 }

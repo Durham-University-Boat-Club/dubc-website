@@ -1,0 +1,8 @@
+{
+  "intro": "We've lost touch with some of the people who rowed for DUBC, especially from the 1960s and 1970s. If you see your name, or the name of someone you rowed with, please let us know.",
+  "people": [
+    { "name": "Example Name (replace me)", "college": "Grey", "from": 1966, "to": 1969 },
+    { "name": "Example Name (replace me)", "college": "Hatfield", "from": 1972, "to": 1975 },
+    { "name": "Example Name (replace me)", "college": "St Chad's", "from": 1984, "to": 1987 }
+  ]
+}
