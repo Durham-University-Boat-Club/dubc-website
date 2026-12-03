@@ -1,0 +1,72 @@
+---
+import PageHero from '../../components/PageHero.astro';
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import lost from '../../data/lost-alumni.json';
+import { u, alumniFormLink } from '../../components/lib';
+
+type Person = { name: string; college?: string; from?: number; to?: number };
+const people = (lost.people as Person[]).filter((p) => p.name?.trim());
+const decadeOf = (p: Person) => (p.from ? `${Math.floor(p.from / 10) * 10}s` : 'Year unknown');
+const yearsOf = (p: Person) => (p.from && p.to && p.to !== p.from ? `${p.from}–${p.to}` : p.from ? `${p.from}` : '');
+const decades = [...new Set(people.map(decadeOf))].sort((a, b) => (a === 'Year unknown' ? 1 : b === 'Year unknown' ? -1 : a.localeCompare(b)));
+const byDecade = decades.map((d) => [d, people.filter((p) => decadeOf(p) === d).sort((a, b) => (a.from ?? 0) - (b.from ?? 0) || a.name.localeCompare(b.name))] as const);
+const removeMe = `mailto:${site.contactEmail}?subject=${encodeURIComponent('Please remove my name from the lost alumni list')}`;
+---
+<Base title="Lost alumni" description="Help Durham University Boat Club get back in touch with alumni we've lost contact with, especially from the 1960s and 1970s.">
+  <PageHero slot="hero" title="Lost alumni" subtitle="Help us find the 1960s and 70s crews" page="alumni" />
+  <p class="lead intro">{lost.intro}</p>
+  <ol class="steps">
+    <li><strong>Find a name</strong><br /><span class="muted">Search the list or browse by decade.</span></li>
+    <li><strong>Is it you?</strong><br /><span class="muted">Click <em>That's me</em> to join the alumni network.</span></li>
+    <li><strong>Know them?</strong><br /><span class="muted">Click <em>I know them</em> and tell us how to reach them. We'll get in touch ourselves.</span></li>
+  </ol>
+
+  {people.length === 0 ? (
+    <p class="center muted">We're putting the list together. Check back soon, or <a href={alumniFormLink(site, { about: 'Myself' })}>join the alumni network</a> now.</p>
+  ) : (
+    <>
+      <div class="lost-tools">
+        <input type="search" id="lost-search" placeholder="Search by name or college" aria-label="Search lost alumni" />
+        {decades.length > 1 && <nav class="tabs" aria-label="Decade" style="margin:0">{decades.map((d) => <a href={`#d-${d}`}>{d}</a>)}</nav>}
+      </div>
+      {byDecade.map(([decade, list]) => (
+        <section class="decade" id={`d-${decade}`}>
+          <h2>{decade}</h2>
+          <ul class="lost-list">
+            {list.map((p) => (
+              <li data-search={`${p.name} ${p.college ?? ''}`.toLowerCase()}>
+                <div class="who"><strong>{p.name}</strong><span class="meta">{[p.college, yearsOf(p)].filter(Boolean).join(' · ')}</span></div>
+                <div class="act">
+                  <a class="pill small" href={alumniFormLink(site, { name: p.name, about: 'Myself' })}>That's me</a>
+                  <a class="pill small outline" href={alumniFormLink(site, { name: p.name, about: 'Someone I know' })}>I know them</a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p id="lost-none" class="center muted" hidden>No names match. If you're looking for someone who isn't listed, <a href={alumniFormLink(site, { about: 'Someone I know' })}>tell us about them</a>.</p>
+    </>
+  )}
+
+  <div class="prose center" style="margin-top:72px">
+    <h2>Not on the list?</h2>
+    <p class="muted">If you rowed for DUBC and we haven't heard from you, we'd still love to. <a href={u('/alumni')}>Join the alumni network</a>.</p>
+    <p class="muted" style="margin-top:32px;font-size:.85rem">We only list names, colleges and years, never contact details. If you'd like your name taken off this list, <a href={removeMe}>email us</a> and we'll remove it.</p>
+  </div>
+
+  <script is:inline>
+    const box = document.getElementById('lost-search');
+    box?.addEventListener('input', () => {
+      const q = box.value.trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll('.decade').forEach((sec) => {
+        let n = 0;
+        sec.querySelectorAll('li').forEach((li) => { const hit = !q || li.dataset.search.includes(q); li.hidden = !hit; if (hit) n++; });
+        sec.hidden = n === 0; shown += n;
+      });
+      document.getElementById('lost-none').hidden = shown > 0;
+    });
+  </script>
+</Base>

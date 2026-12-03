@@ -172,3 +172,30 @@ form.stack .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .intro { text-align: center; }
 
 .squad-photo { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius); }
+
+/* Alumni */
+.alumni-section { margin-top: 96px; }
+.lost-callout { margin-top: 72px; background: var(--palatinate-soft); border-radius: var(--radius); padding: 36px 32px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.lost-callout h2 { font-size: 1.6rem; }
+.lost-callout p { margin: 0; max-width: 560px; }
+.archive { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-top: 32px; }
+.archive figure { margin: 0; }
+.archive img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; background: var(--bg-alt); }
+.archive figcaption { font-size: .9rem; color: var(--muted); margin-top: 10px; }
+.stories { columns: 2 320px; column-gap: 24px; margin-top: 32px; }
+.story { break-inside: avoid; background: var(--bg-alt); border-radius: var(--radius); padding: 28px; margin: 0 0 24px; }
+.story .who { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.story .who img, .story .who .initials { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; margin: 0; flex: none; font-size: 1.1rem; }
+.story h3 { margin: 0; }
+.story .meta { margin: 0 0 6px; }
+.story .quote { font-size: .95rem; margin-top: 10px; }
+.story .quote p:last-child { margin-bottom: 0; }
+.lost-tools { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin: 48px 0 8px; }
+.lost-tools input { font: inherit; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; flex: 1 1 260px; max-width: 360px; }
+.lost-tools input:focus { outline: 2px solid var(--palatinate); border-color: transparent; }
+.decade { margin-top: 40px; scroll-margin-top: 72px; }
+.decade h2 { font-size: 1.6rem; }
+.lost-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.lost-list li { display: flex; gap: 12px 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.lost-list .who { display: grid; gap: 2px; }
+.lost-list .act { display: flex; gap: 8px; }

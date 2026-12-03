@@ -112,6 +112,73 @@ content:
       - { name: banner, label: Banner photo under the title, type: image }
       - { name: body, label: Content, type: rich-text }
 
+  - name: alumni
+    label: Alumni stories
+    type: collection
+    path: src/content/alumni
+    filename: "{primary}.md"
+    view:
+      fields: [name, years, order]
+      search: [name]
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: years, label: Years at DUBC (e.g. 1968-1971), type: string }
+      - { name: college, label: College, type: string }
+      - { name: crews, label: Crews or notable races, type: string }
+      - { name: now, label: What they do now, type: string }
+      - { name: photo, label: Photo, type: image }
+      - { name: order, label: Order on page (1 = first), type: number }
+      - { name: body, label: Their story or memory, type: rich-text }
+
+  - name: alumni-page
+    label: Alumni page
+    type: file
+    path: src/data/alumni.json
+    format: json
+    fields:
+      - { name: intro, label: Introduction, type: text }
+      - name: benefits
+        label: Why join (the three boxes under the button)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+      - name: events
+        label: Alumni events
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Event, type: string }
+          - { name: when, label: When and where (e.g. June, Durham), type: string }
+          - { name: text, label: Description, type: text }
+          - { name: link, label: Link for details or tickets, type: string }
+      - name: archive
+        label: Archive photos
+        type: object
+        list: true
+        fields:
+          - { name: decade, label: Decade (e.g. 1970s), type: string }
+          - { name: image, label: Photo, type: image }
+          - { name: caption, label: Caption, type: string }
+
+  - name: lost-alumni
+    label: Lost alumni list
+    type: file
+    path: src/data/lost-alumni.json
+    format: json
+    fields:
+      - { name: intro, label: Introduction, type: text }
+      - name: people
+        label: People we've lost touch with (names, colleges and years only, never contact details)
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name (include maiden or previous name in brackets), type: string, required: true }
+          - { name: college, label: College, type: string }
+          - { name: from, label: First year at Durham (e.g. 1968), type: number }
+          - { name: to, label: Last year at Durham (e.g. 1971), type: number }
+
   - name: facilities
     label: Facilities page
     type: file
@@ -214,6 +281,16 @@ content:
             label: Keep this part of the photo in view
             type: select
             options: { values: [top, center, bottom] }
+      - name: alumni
+        label: Alumni
+        type: object
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: alt, label: Description of the photo (for screen readers), type: string }
+          - name: focus
+            label: Keep this part of the photo in view
+            type: select
+            options: { values: [top, center, bottom] }
       - name: contact
         label: Contact
         type: object
@@ -240,6 +317,9 @@ content:
       - { name: address, label: Address, type: string }
       - { name: joinFormEndpoint, label: Join form address (enquiries are emailed via this service), type: string }
       - { name: newsletterSignupUrl, label: Newsletter sign-up link, type: string }
+      - { name: alumniFormUrl, label: Alumni sign-up form link (Google Form or Tally; leave empty to use email), type: string }
+      - { name: alumniFormNameField, label: Alumni form name field id (e.g. entry.123456789), type: string }
+      - { name: alumniFormAboutField, label: Alumni form who-is-this-about field id (e.g. entry.987654321), type: string }
       - { name: donateUrl, label: Donate button link, type: string }
       - { name: fundraisingContact, label: Fundraising contact email, type: string }
       - name: social

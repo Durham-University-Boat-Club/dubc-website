@@ -9,6 +9,10 @@
   "joinFormEndpoint": "https://formsubmit.co/dubc.contact@gmail.com",
   "newsletterSignupUrl": "",
   "donateUrl": "https://www.durham.ac.uk/alumni/giving/make-a-gift/experience-durham/",
+  "alumniFormUrl": "",
+  "alumniFormNameField": "",
+  "alumniFormAboutField": "",
+  "donateUrl": "https://www.dunelm.org.uk/donations/experience-durham",
   "fundraisingContact": "jonty.ridley@durham.ac.uk",
   "social": {
     "instagram": "https://www.instagram.com/durhamuniversityboatclub",
