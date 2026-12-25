@@ -2,22 +2,23 @@
 
 The DUBC website, built with [Astro](https://astro.build) and hosted free on GitHub Pages.
 
-## Editing the site (no code needed)
+## Editing the site
 
-1. Go to **https://app.pagescms.org** and sign in with GitHub.
-2. Open `Durham-University-Boat-Club/dubc-website`.
-3. Edit **News & newsletters**, **Squads & coaches**, **Race results**, **Alumni page**, **Alumni stories**, **Lost alumni list**, **Other pages** or **Club settings**, then save.
-4. The site rebuilds automatically and is live within about two minutes.
+Exec members sign in to the **exec area** with an email and password and edit everything there. No GitHub account or code is needed. See [exec/README.md](exec/README.md) for setting it up, yearly handover and what to do if something goes wrong.
+
+The site rebuilds automatically after each save and is live within about two minutes.
+
+Until the exec area is set up, or as a backup, the same sections can be edited at https://app.pagescms.org by signing in with GitHub.
 
 ### Each new season (every autumn)
 
-1. In **Squads & coaches**, add a new entry for each coach, committee member and athlete, with **Season** set to the new year, for example `2027-28`. Upload their photo and write a short bio.
-2. In **Club settings**, change **Current season** to the new year.
+1. In **Squads & coaches**, choose **Start a new season** and tick anyone who is staying on.
+2. Add each new coach, committee member and athlete, with a photo and a short bio.
 3. Earlier seasons stay on the site and can be browsed from the Squads page.
 
 ### Races: schedule and results
 
-In **Race results**, add each race at the start of the season with its dates and no crews. It appears under **Coming up** on the Races page. After the race, open it again and add a row per crew with the result. The site moves it into Results automatically. Link it to the race report by putting the news post's file name in **Race report**.
+In **Race results**, add each race at the start of the season with its dates and no crews. It appears under **Coming up** on the Races page. After the race, open it again and add a row per crew with the result. The site moves it into Results automatically. Link it to the race report by choosing the news post in **Race report**.
 
 ### News
 
@@ -25,7 +26,7 @@ Tick **Headline story** on the one post you want shown big on the home and news 
 
 ### Alumni pages
 
-The **Alumni** page (`/alumni`) and **Lost alumni** list (`/alumni/lost`) are edited in Pages CMS:
+The **Alumni** page (`/alumni`) and **Lost alumni** list (`/alumni/lost`) are edited in the exec area:
 
 - **Alumni page**: introduction, the "why join" boxes, alumni events and archive photos by decade.
 - **Alumni stories**: one entry per "Where are they now" story. Add a photo, years and what they do now if you have them.
@@ -45,7 +46,7 @@ Until a form is set up, the "Join the alumni network", "That's me" and "I know t
    - **Consent** (checkbox, required): "I agree that DUBC can store these details and contact me about the club, its newsletter and alumni events. I can ask to be removed at any time by emailing dubc.contact@gmail.com." For "Someone I know", only use the details to make first contact, and ask that person for their own consent.
 3. Click **Send > link**, and copy the link, cutting it at `viewform` (e.g. `https://docs.google.com/forms/d/e/1FAIpQL.../viewform`).
 4. To find the field ids, click **⋮ > Get pre-filled link**, type `NAME` in Alumnus name, choose `Myself`, click **Get link** and **Copy link**. The link contains `entry.111111111=NAME` and `entry.222222222=Myself`.
-5. In Pages CMS, open **Club settings** and fill in **Alumni sign-up form link** (step 3), **Alumni form name field id** (`entry.111111111`) and **Alumni form who-is-this-about field id** (`entry.222222222`). Every "That's me" and "I know them" button then opens the form with the name already filled in.
+5. In the exec area, open **Club settings** and fill in **Alumni sign-up form link** (step 3), **Alumni form name field id** (`entry.111111111`) and **Alumni form who-is-this-about field id** (`entry.222222222`). Every "That's me" and "I know them" button then opens the form with the name already filled in.
 
 Using **Tally** (tally.so) instead: add two hidden fields called `name` and `about`, and put `name` and `about` in the two field-id settings. The name then arrives with each response, but isn't shown on the form itself, so keep the Alumnus name question too.
 

@@ -1,0 +1,8 @@
+public/app.js
+public/app.css
+src/schema.json
+.wrangler/
+.dev.vars
+wrangler.deploy.json
+public/logo.png
+.secrets.json
