@@ -65,6 +65,7 @@ form > .field, dialog .field { margin-bottom: 16px; }
 .hint { display: block; color: var(--muted); font-size: .85rem; margin-top: 4px; }
 input:not([type=checkbox]), select, textarea { width: 100%; font: inherit; color: inherit; background: #fff; padding: 10px 12px; border: 1px solid #8e8e93; border-radius: 10px; }
 input:disabled, input[readonly] { background: var(--alt); }
+input.mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
 textarea { resize: vertical; }
 input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--deep); vertical-align: -3px; }
 .checks { display: flex; flex-wrap: wrap; gap: 10px 20px; }

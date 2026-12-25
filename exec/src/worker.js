@@ -2,6 +2,7 @@ import * as auth from './auth.js';
 import * as content from './content.js';
 import * as files from './files.js';
 import * as github from './github.js';
+import * as vault from './vault.js';
 import { log, prepare, run } from './db.js';
 import { fail, HttpError, now } from './util.js';
 
@@ -41,10 +42,11 @@ const members = {
   'PATCH folders/:id': ({ env, me, id, body }) => files.renameFolder(env, me, id, body),
   'DELETE folders/:id': ({ env, me, id }) => files.removeFolder(env, me, id),
 
-  'GET accounts': ({ env }) => files.listAccounts(env),
-  'POST accounts': ({ env, me, body }) => files.saveAccount(env, me, null, body),
-  'PATCH accounts/:id': ({ env, me, id, body }) => files.saveAccount(env, me, id, body),
-  'DELETE accounts/:id': ({ env, me, id }) => files.removeAccount(env, me, id),
+  'GET accounts': ({ env }) => vault.listAccounts(env),
+  'POST accounts': ({ env, me, body }) => vault.saveAccount(env, me, null, body),
+  'PATCH accounts/:id': ({ env, me, id, body }) => vault.saveAccount(env, me, id, body),
+  'DELETE accounts/:id': ({ env, me, id }) => vault.removeAccount(env, me, id),
+  'POST reveal/:id': ({ env, request, me, id, body }) => vault.reveal(env, request, me, id, body),
 
   'GET setup': ({ env }) => github.connection(env),
   'POST setup': ({ env, url }) => github.beginConnect(env, url.origin),

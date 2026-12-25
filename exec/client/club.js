@@ -1,6 +1,6 @@
 // Private screens: files, club accounts and exec members.
 import { api, busy, button, confirm, dialog, field, h, niceDate, size, toast, when } from './dom.js';
-import { app, go } from './app.js';
+import { app, go, stretch } from './app.js';
 import { footerLink } from './website.js';
 
 const input = (value = '', props = {}) => h('input', { type: 'text', value: value ?? '', ...props });
@@ -79,20 +79,34 @@ export async function filesScreen(folder = '') {
   ];
 }
 
+async function showPassword(a) {
+  const mine = h('input', { type: 'password', required: true, autocomplete: 'current-password' });
+  let password;
+  if (!await dialog({ title: `Password for ${a.name}`, action: 'Show it', body: [field('Your own exec password', mine, 'To check it’s you. Everyone can see in Activity who has looked.')],
+    submit: async () => { ({ password } = await api('POST', `reveal/${a.id}`, { key: await stretch(app.me.email, mine.value) })); } })) return;
+  await dialog({ title: a.name, action: 'Done', cancel: null, body: [a.username && field('Username or email', input(a.username, { readOnly: true })), field('Password', input(password, { readOnly: true, class: 'mono', onfocus: (e) => e.target.select() })),
+    button('Copy password', async () => { await navigator.clipboard.writeText(password); toast('Password copied.'); }, 'pill outline')] });
+}
+
 export async function accountsScreen() {
   const rows = await api('GET', 'accounts');
   const edit = (a = {}) => {
-    const f = { name: input(a.name, { required: true, placeholder: 'Instagram' }), url: input(a.url, { type: 'url', placeholder: 'https://' }), username: input(a.username), holder: input(a.holder, { placeholder: 'Media secretary' }), stored: input(a.stored, { placeholder: 'Club password manager' }), notes: h('textarea', { rows: 3, value: a.notes ?? '' }) };
-    dialog({ title: a.id ? 'Edit account' : 'Add an account', body: [field('Account', f.name), field('Web address', f.url), field('Username or email', f.username), field('Looked after by', f.holder), field('Where the password is kept', f.stored, 'Say where it is. Don’t type the password itself.'), field('Notes', f.notes)],
-      submit: async () => { await api(a.id ? 'PATCH' : 'POST', a.id ? `accounts/${a.id}` : 'accounts', Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v.value]))); go('/accounts'); } });
+    const f = { name: input(a.name, { required: true, placeholder: 'Instagram' }), url: input(a.url, { type: 'url', placeholder: 'https://' }), username: input(a.username, { autocomplete: 'off' }),
+      password: input('', { autocomplete: 'off', spellcheck: false, class: 'mono' }), holder: input(a.holder, { placeholder: 'Media secretary' }), notes: h('textarea', { rows: 3, value: a.notes ?? '' }) };
+    const forget = h('input', { type: 'checkbox' });
+    dialog({ title: a.id ? 'Edit account' : 'Add an account', body: [field('Account', f.name), field('Web address', f.url), field('Username or email', f.username),
+      field(a.has_password ? 'New password' : 'Password', f.password, a.has_password ? 'Leave this empty to keep the saved one.' : 'It’s stored encrypted.'), a.has_password && h('label', { class: 'field' }, forget, ' Remove the saved password'),
+      field('Looked after by', f.holder), field('Notes', f.notes, 'Don’t put passwords or backup codes here.')],
+    submit: async () => { await api(a.id ? 'PATCH' : 'POST', a.id ? `accounts/${a.id}` : 'accounts', { ...Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v.value])), forget: forget.checked }); go('/accounts'); } });
   };
   return [
     h('div', { class: 'row head' }, h('h1', {}, 'Club accounts'), button('Add an account', () => edit())),
-    h('p', { class: 'muted' }, 'Every account the club has, who looks after it, and where to find its password.'),
+    h('p', { class: 'muted' }, 'Every account the club has, who looks after it, and its password. Change the passwords whenever someone leaves the exec, and turn on two-step verification where you can.'),
     h('div', { class: 'list' }, rows.length ? rows.map((a) => h('div', { class: 'line' },
       h('div', { class: 'grow' }, h('strong', {}, a.url ? h('a', { href: a.url, target: '_blank', rel: 'noopener' }, a.name) : a.name), a.username && ` ${a.username}`,
-        h('div', { class: 'muted' }, [a.holder && `Looked after by ${a.holder}`, a.stored && `Password: ${a.stored}`].filter(Boolean).join(' · ')), a.notes && h('div', { class: 'muted pre' }, a.notes)),
-      button('Edit', () => edit(a), 'link'), button('Remove', () => confirm(`Remove ${a.name}?`, 'This only takes it off this list. The account itself isn’t affected.', 'Remove', async () => { await api('DELETE', `accounts/${a.id}`); go('/accounts'); }), 'link danger')))
+        h('div', { class: 'muted' }, [a.holder && `Looked after by ${a.holder}`, a.has_password ? `Password last changed here ${when(a.changed)}` : 'No password saved'].filter(Boolean).join(' · ')), a.notes && h('div', { class: 'muted pre' }, a.notes)),
+      Boolean(a.has_password) && button('Show password', () => showPassword(a), 'link'),
+      button('Edit', () => edit(a), 'link'), button('Remove', () => confirm(`Remove ${a.name}?`, 'This takes it and its saved password off this list. The account itself isn’t affected.', 'Remove', async () => { await api('DELETE', `accounts/${a.id}`); go('/accounts'); }), 'link danger')))
       : h('p', { class: 'muted pad' }, 'No accounts listed yet.'))];
 }
 
@@ -128,7 +142,7 @@ export async function membersScreen() {
       h('div', { class: 'grow' }, h('strong', {}, m.name), m.role && ` ${m.role}`, h('div', { class: 'muted' }, [m.email, m.ends && m.ends < today ? 'Access ended' : !m.joined ? 'Hasn’t chosen a password yet' : m.last_seen && `Last signed in ${when(m.last_seen)}`, m.ends && m.ends >= today && `Access ends ${niceDate(m.ends)}`].filter(Boolean).join(' · '))),
       button('Edit', () => edit(m), 'link'),
       button(m.joined ? 'Reset password' : 'New link', (e) => busy(e.target, async () => { const { token } = await api('POST', `members/${m.id}`, {}); showLink(m, token); }), 'link'),
-      m.id !== app.me.id && button('Remove', () => confirm(`Remove ${m.name}?`, 'They’ll be signed out straight away and lose access to everything here.', 'Remove', async () => { await api('DELETE', `members/${m.id}`); go('/members'); }), 'link danger'))))];
+      m.id !== app.me.id && button('Remove', () => confirm(`Remove ${m.name}?`, 'They’ll be signed out straight away and lose access to everything here. Afterwards, change the passwords in Club accounts, because they may have seen them.', 'Remove', async () => { await api('DELETE', `members/${m.id}`); go('/members'); }), 'link danger'))))];
 }
 
 export async function setupScreen() {

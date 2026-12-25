@@ -6,7 +6,7 @@ export const app = { me: null, photos: '', site: '', dirty: false };
 const root = document.getElementById('app');
 
 /** The browser does the slow password hashing, so the password itself never leaves it. */
-async function stretch(email, password) {
+export async function stretch(email, password) {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey('raw', enc.encode(password.normalize('NFKC')), 'PBKDF2', false, ['deriveBits']);
   const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', iterations: 600_000, salt: enc.encode(`dubc-exec:${email.trim().toLowerCase()}`) }, key, 256);
@@ -68,7 +68,7 @@ const homeScreen = async () => {
     h('h2', {}, 'Run the club'), h('div', { class: 'tiles' }, CLUB.map(([href, label, note]) => h('a', { class: 'tile', href: `#${href}` }, h('strong', {}, label), h('span', { class: 'muted' }, note))))];
 };
 
-const CLUB = [['/files', 'Files', 'Contacts, procedures and how the club is run'], ['/accounts', 'Club accounts', 'Socials and other logins: who looks after what'], ['/members', 'Exec members', 'Who can sign in here'], ['/activity', 'Activity', 'Who changed what, with undo']];
+const CLUB = [['/files', 'Files', 'Contacts, procedures and how the club is run'], ['/accounts', 'Club accounts', 'Socials and other logins, with their passwords'], ['/members', 'Exec members', 'Who can sign in here'], ['/activity', 'Activity', 'Who changed what, with undo']];
 const status = h('span', { class: 'status', role: 'status' });
 let timer;
 async function checkStatus() {

@@ -51,6 +51,15 @@ export async function login(env, request, body) {
   return startSession(env, m.id);
 }
 
+/** Checks a signed-in member's own password again before something sensitive. */
+export async function confirmPassword(env, request, me, key) {
+  const who = `confirm:${me.id}`;
+  await limit(env, [[who, 8], [`ip:${ip(request)}`, 40]]);
+  const m = await one(env.DB, 'SELECT salt, hash FROM members WHERE id = ?', me.id);
+  if (!m?.hash || !isKey(key) || (await sha256(m.salt + key)) !== m.hash) fail(403, 'That isn’t your exec password.');
+  await run(env.DB, 'DELETE FROM attempts WHERE who = ?', who);
+}
+
 export async function logout(env, request) {
   const token = readCookie(request);
   if (token) await run(env.DB, 'DELETE FROM sessions WHERE hash = ?', await sha256(token));

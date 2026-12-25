@@ -1,6 +1,7 @@
 // Creates the database and file store if they don't exist yet, then deploys. Safe to run again at any time.
 // Needs CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and EXEC_RECOVERY_KEY.
 import { execFileSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { parse } from 'yaml';
 
@@ -24,7 +25,19 @@ const config = parse(readFileSync('wrangler.jsonc', 'utf8').replace(/^\s*\/\/.*$
 config.d1_databases[0].database_id = db;
 config.kv_namespaces[0].id = kv;
 writeFileSync('wrangler.deploy.json', JSON.stringify(config, null, 2));
-writeFileSync('.secrets.json', JSON.stringify({ RECOVERY_KEY: key }), { mode: 0o600 });
+
+// The key that encrypts saved passwords is made once and then left alone: replacing it would make them unreadable.
+// So only make one when Cloudflare clearly says there isn't one, and stop on any error.
+const cloudflare = async (path) => {
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/workers/scripts${path}`, { headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` } });
+  const out = await res.json();
+  if (!out.success) throw new Error(`Cloudflare refused: ${JSON.stringify(out.errors)}`);
+  return out.result;
+};
+const exists = (await cloudflare('')).some((s) => s.id === config.name);
+const hasVaultKey = exists && (await cloudflare(`/${config.name}/secrets`)).some((s) => s.name === 'VAULT_KEY');
+const secrets = { RECOVERY_KEY: key, ...(!hasVaultKey && { VAULT_KEY: randomBytes(32).toString('hex') }) };
+writeFileSync('.secrets.json', JSON.stringify(secrets), { mode: 0o600 });
 try {
   console.log(wrangler(['deploy', '-c', 'wrangler.deploy.json', '--secrets-file', '.secrets.json']));
 } finally {

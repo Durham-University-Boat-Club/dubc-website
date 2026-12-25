@@ -95,19 +95,3 @@ export async function removeFolder(env, me, id) {
   ]);
   await log(env.DB, me.name, `Deleted the folder “${f.name}”`);
 }
-
-// Club accounts: a register of what exists and who looks after it. It deliberately has no place for a password.
-export const listAccounts = (env) => all(env.DB, 'SELECT * FROM accounts ORDER BY name COLLATE NOCASE');
-export async function saveAccount(env, me, id, body) {
-  const url = text(body.url, 500, 'Web address');
-  if (url && !/^https?:\/\//i.test(url)) fail(400, 'The web address should start with https://');
-  const v = [text(body.name, 100, 'Account name', true), url, text(body.username, 200, 'Username'), text(body.holder, 200, 'Looked after by'), text(body.stored, 200, 'Where the password is'), text(body.notes, 2000, 'Notes')];
-  if (id) await run(env.DB, 'UPDATE accounts SET name = ?, url = ?, username = ?, holder = ?, stored = ?, notes = ? WHERE id = ?', ...v, id);
-  else await run(env.DB, 'INSERT INTO accounts (name, url, username, holder, stored, notes, id) VALUES (?, ?, ?, ?, ?, ?, ?)', ...v, crypto.randomUUID());
-  await log(env.DB, me.name, `${id ? 'Updated' : 'Added'} the club account “${v[0]}”`);
-}
-export async function removeAccount(env, me, id) {
-  const a = await one(env.DB, 'SELECT name FROM accounts WHERE id = ?', id) ?? fail(404, 'That account is no longer on the list.');
-  await run(env.DB, 'DELETE FROM accounts WHERE id = ?', id);
-  await log(env.DB, me.name, `Removed the club account “${a.name}”`);
-}
