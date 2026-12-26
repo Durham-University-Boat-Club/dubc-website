@@ -43,6 +43,7 @@ const u = (p: string) => base + p;
         <a href={u('/contact')}>Contact</a>
         <a href={site.social.instagram}>Instagram</a>
         <a href={site.social.facebook}>Facebook</a>
+        {site.execUrl && <a href={site.execUrl}>Exec login</a>}
       </nav>
     </div>
   </footer>

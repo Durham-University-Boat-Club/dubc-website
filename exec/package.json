@@ -1,0 +1,19 @@
+{
+  "name": "dubc-exec",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npm run build && wrangler dev",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/markdown": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.177.0",
+    "yaml": "^2.9.1"
+  }
+}

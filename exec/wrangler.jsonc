@@ -1,0 +1,17 @@
+{
+  // The exec area: a small Cloudflare Worker that sits beside the public website.
+  // `deploy.mjs` creates the database and file store on first deploy and fills in their ids.
+  "name": "dubc-exec",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "single-page-application" },
+  "d1_databases": [{ "binding": "DB", "database_name": "dubc-exec", "database_id": "local" }],
+  "kv_namespaces": [{ "binding": "FILES", "id": "local" }],
+  "triggers": { "crons": ["40 4 * * *"] },
+  "vars": {
+    "GITHUB_REPO": "Durham-University-Boat-Club/dubc-website",
+    "GITHUB_BRANCH": "main",
+    "GITHUB_API": "https://api.github.com",
+    "SITE_URL": "https://durham-university-boat-club.github.io/dubc-website"
+  }
+}

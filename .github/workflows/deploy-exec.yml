@@ -1,0 +1,38 @@
+name: Deploy exec area
+
+on:
+  push:
+    branches: [main]
+    paths: ["exec/**", ".pages.yml", ".github/workflows/deploy-exec.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: exec
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      EXEC_RECOVERY_KEY: ${{ secrets.EXEC_RECOVERY_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: "**/package-lock.json"
+      - run: npm ci
+      - run: npm ci
+        working-directory: exec
+      - run: npm run build && npm test
+        working-directory: exec
+      - if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::notice::Not deployed. Add the three secrets described in exec/README.md, then run this again."
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        run: node deploy.mjs
+        working-directory: exec
